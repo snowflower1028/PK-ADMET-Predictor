@@ -2,38 +2,43 @@
 
 **화학 구조 기반의 ADMET 예측값만으로 사람의 혈중 약물 농도-시간 곡선(PK profile)을 예측할 수 있는지 검증하고, 예측 오차가 발생하는 단계를 분리해 진단한 프로젝트임.**
 
-약물의 SMILES 구조로부터 세 가지 ADMET 물성(`Caco2_Wang`, `PPBR_AZ`, `Clearance_Microsome_AZ`)을 머신러닝으로 예측한 뒤, 이를 4-compartment **minimal PBPK (mPBPK)** 모델에 입력해 Propranolol의 실제 human clinical PK 데이터와 비교했다. 이어 5주차에서는 tree-based model(1단)의 예측을 graph neural network(2단)에 결합하는 2-stage OOF stacking 실험을 수행해 구조적 한계와 설계 조건을 검증했다.
+약물의 SMILES 구조로부터 세 가지 ADMET 물성(`Caco2_Wang`, `PPBR_AZ`, `Clearance_Microsome_AZ`)을 머신러닝으로 예측한 뒤, 이를 4-compartment **minimal PBPK (mPBPK)** 모델에 입력해 **Propranolol**과 **Metoprolol**의 실제 human clinical PK 데이터(PO·IV)와 비교했다. 이어 5주차에서는 2-stage OOF stacking 실험으로 정보 중복과 설계 조건을 검증했고, 6주차에서는 **Metoprolol 외부 검증(35곡선, 21편 논문)**, **2주차 최고 모델(`GIN+desc`)의 PBPK 직접 연계**, 그리고 **IV Clearance 과소예측 원인 규명**을 수행했다.
 
 ---
 
 ## 전체 분석 흐름 (Pipeline)
 
 ```text
-[1. Molecular Input]     [2. ADMET Prediction]        [3. mPBPK Simulation]          [4. Clinical PK & Stacking]
-  SMILES string    ──▶    Caco-2 permeability   ──▶   Gut → Liver → Central ↔ Peri   ──▶  PO (80 mg) · IV (5 curves)
-  Descriptors / Graph     PPBR / Hepatic CLint        4-compartment ODE                   Sensitivity · Chirality · 2-stage Stacking
+[1. Molecular Input]     [2. ADMET Prediction]        [3. mPBPK Simulation]          [4. Clinical PK & Diagnosis]
+  SMILES string    ──▶    Caco-2 permeability   ──▶   Gut → Liver → Central ↔ Peri   ──▶  Propranolol · Metoprolol (PO & IV)
+  Descriptors / Graph     PPBR / Hepatic CLint        4-compartment ODE                   RF vs GIN+desc · Stacking · CL Diagnosis
 ```
 
 1. **Featurization (`src/features.py`, `src/graph.py`, `src/stereo.py`)**: SMILES 문자열을 27개 physicochemical **descriptor**, 2048-bit **Morgan fingerprint**, 또는 atom-bond **molecular graph**로 변환한다.
 2. **ADMET Model Training (`src/baseline.py`, `src/models.py`, `src/train.py`)**: TDC benchmark 데이터셋으로 tree-based model과 neural network를 동일한 split 기준으로 비교한다.
-3. **mPBPK Simulation (`pbpk/predict_admet.py`, `pbpk/model.py`)**: 예측된 ADMET 값을 70 kg 성인 기준 physiological constants와 결합해 시간별 plasma concentration을 계산한다.
-4. **Clinical Validation & Verification (`pbpk/observed.py`, `scripts/run_pbpk.py`, `scripts/run_chirality.py`, `scripts/run_sensitivity.py`, `scripts/run_sanity.py`)**: 문헌에서 수집한 healthy adult clinical PK 데이터와 비교하고, chiral fingerprint 재실험 및 parameter sensitivity analysis로 결론의 근거를 검증한다.
-5. **2-Stage OOF Stacking (`src/stacking.py`, `src/stack_predict.py`, `scripts/run_stack.py`)**: `desc+fp` 기반 1단 tree model의 5-fold OOF 예측값을 2단 `GIN+desc`에 meta feature로 결합해 성능 개선 여부와 정보 중복 구조를 검증한다.
+3. **mPBPK Simulation (`pbpk/predict_admet.py`, `pbpk/model.py`)**: 예측된 ADMET 값(`RF`, `GIN+desc`, `best_week2`)을 70 kg 성인 기준 physiological constants와 결합해 시간별 plasma concentration을 계산한다.
+4. **Clinical Validation & Verification (`pbpk/observed.py`, `pbpk/observed_metoprolol.py`, `scripts/run_pbpk.py`, `scripts/run_pbpk_models.py`, `scripts/run_chirality.py`, `scripts/run_sensitivity.py`, `scripts/run_sanity.py`)**: 문헌에서 수집한 Propranolol·Metoprolol healthy adult clinical PK(PO·IV)와 비교하고, chiral fingerprint·parameter sensitivity·known drugs sanity check로 근거를 검증한다.
+5. **2-Stage OOF Stacking & Clearance Diagnosis (`src/stacking.py`, `scripts/run_stack.py`, `scripts/run_clearance_diagnosis.py`)**: 2단 OOF stacking의 정보 중복 구조를 검증하고, `Clearance_Microsome_AZ` 절단·테스트셋 보정 감사(`RF` vs `GIN+desc`)·IVIVE 단계별 요인 분해로 간 청소율 과소예측 원인을 규명한다.
 
 ---
 
 ## 핵심 결과 요약
 
-Propranolol **single-dose PO 80 mg** 투여 시(healthy adults, total concentration 7 curves from 6 studies, 73 data points) 실제 관측값과 시뮬레이션 결과를 비교했다.
+**Propranolol** single-dose PO 80 mg(7 curves / 6 studies, 73 quantifiable points)과 **Metoprolol** single-dose PO 100 mg tartrate(= 78.125 mg base, 15 curves / 15 studies, 156 points) 및 두 약물의 IV 데이터(Propranolol 5 curves, Metoprolol 7 curves)를 mPBPK 시뮬레이션과 비교했다.
 
 * **a priori prediction**: clinical PK 데이터를 전혀 보지 않고 ADMET 예측값만으로 계산한 결과임.
-* **1-parameter calibration**: `Caco-2 → Peff` 경험식의 intercept(`-1.9`) 하나만 1개 curve에 맞춰 보정하고, 나머지 6개 holdout curves로 검증한 결과임.
+* **1-parameter calibration**: `Caco-2 → Peff` 경험식의 intercept(`-1.9`) 하나만 1개 curve에 맞춰 보정하고, 나머지 holdout curves 및 외부 약물(Metoprolol)로 검증한 결과임.
 * **GMFE (Geometric Mean Fold Error)**: 예측값과 관측값의 비율 차이를 나타내는 지표로, `1.0`에 가까울수록 정확하며 PK에서는 보통 2-fold 이내(0.5–2.0)를 허용 범위로 본다.
 
-| Mode (PO 80 mg single-dose) | Cmax GMFE | Within 2-fold (Cmax) | AUC GMFE | Within 2-fold (AUC) |
-| --- | --- | --- | --- | --- |
-| **a priori** (ADMET 예측값만 사용) | 4.51 | 0.0% | 1.97 | 57% |
-| **1-parameter calibrated** (6 holdout curves) | 1.51 | 83% | 1.41 | 100% |
+| Drug & Mode (Primary PO single-dose) | Cmax GMFE | Within 2-fold (Cmax) | AUC GMFE | Within 2-fold (AUC) | IV CL sim vs. obs |
+| --- | --- | --- | --- | --- | --- |
+| **Propranolol — a priori (`RF`)** (7 curves) | 4.51 | 0.0% | 1.97 | 57.1% | 24.6 vs. 61.0 L/h |
+| **Propranolol — a priori (`GIN+desc`)** (7 curves) | 5.15 | 0.0% | 2.15 | 57.1% | 20.0 vs. 61.0 L/h |
+| **Propranolol — 1-param calibrated (`-1.55`)** (6 holdout) | **1.51** | **83.3%** | **1.41** | **100.0%** | — |
+| **Metoprolol — a priori (`RF`)** (15 studies) | 8.27 | 0.0% | 3.27 | 13.3% | 31.0 vs. 62.6 L/h |
+| **Metoprolol — a priori (`GIN+desc`)** (15 studies) | 6.61 | 0.0% | 2.55 | 20.0% | 22.5 vs. 62.6 L/h |
+| **Metoprolol — Propranolol 절편 외부 적용 (`-1.55`)** (15 studies) | 2.60 | 13.3% | **1.37** | **93.3%** | — |
+| **Metoprolol — 자체 1-곡선 보정 (`-1.35`)** (14 holdout) | **1.42** | **100.0%** | **1.39** | **100.0%** | — |
 
 ### 주요 진단 결과
 
@@ -173,19 +178,52 @@ SMILES ───┤                              └─► LightGBM     ─► y
 
 ---
 
+## 5단계: Metoprolol 외부 검증 · 2주차 모델(`GIN+desc`) PBPK 연계 · Clearance 과소예측 원인 규명
+
+단일 약물(Propranolol) 한계를 검증하고 3주차 IV 검증에서 드러난 청소율 과소예측(`24.6 vs 61 L/h`)의 원인을 규명하기 위해 **Metoprolol human PK 35곡선(21편 논문, 367점)**을 추가하고, 2주차 최고 모델(`GIN+desc`, `best_week2`)을 mPBPK에 직접 연결했다([docs/07_metoprolol_and_clearance.md](docs/07_metoprolol_and_clearance.md)).
+
+### 1. Metoprolol 외부 검증 및 `GIN+desc` 직접 연계 (`scripts/run_pbpk_models.py`)
+
+| 약물 | ADMET 모델 / 모드 | 데이터셋 | `CL` (L/h) | `t1/2` (h) | `Cmax` GMFE (≤2x) | `AUC` GMFE (≤2x) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Propranolol** | `rf` / `gin+desc` (a priori) | PO 80 mg (7) | 24.6 / **20.0** | — | 4.51 (0%) / 5.15 (0%) | 1.97 (57%) / 2.15 (57%) |
+| **Propranolol** | `rf` / `gin+desc` (a priori) | IV (5) | 24.6 / **20.0** (관측 61.0) | 13.9 / **18.4** (관측 3.66) | — | 1.22 / 1.25 (100%) |
+| **Metoprolol** | `rf` / `gin+desc` (a priori) | PO 100 mg (15) | 31.0 / **22.5** | — | 8.27 (0%) / 6.61 (0%) | 3.27 (13%) / 2.55 (20%) |
+| **Metoprolol** | `rf` + **Propranolol 보정(`-1.5544`)** | PO 100 mg (15) | 31.0 | — | 2.60 (13%) | **1.37 (93%)** |
+| **Metoprolol** | `rf` + 자체 1곡선 보정(`-1.3548`) | PO 100 mg holdout (14) | 31.0 | — | **1.42 (100%)** | **1.39 (100%)** |
+| **Metoprolol** | `rf` / `gin+desc` (a priori) | IV (7) | 31.0 / **22.5** (관측 62.6) | 4.85 / **6.42** (관측 2.71) | — | 1.18 / 1.53 (100%) |
+
+* **외부 타당성 확인**: Propranolol 1곡선으로 보정한 절편(`-1.5544`)을 추가 보정 없이 Metoprolol 15편 연구에 적용하자 PO AUC GMFE가 `3.27 → 1.37`(93.3% 2배 이내)로 개선됐다.
+* **리더보드 1위(`GIN+desc`) ≠ PBPK 최적 입력**: `GIN+desc`는 `Clearance` Spearman(`0.562` vs `0.506`)과 `PPBR` MAE(`7.982` vs `8.657`)에서 RF를 이겼지만, 두 약물 모두 `CLint`를 RF의 절반 수준(`14.2`, `8.65`)으로 낮춰 IV 청소율 과소예측을 오히려 악화시켰다(`24.6→20.0`, `31.0→22.5 L/h`).
+
+![Propranolol 및 Metoprolol 관측값 vs 예측값 농도-시간 곡선 비교](results/pk_propranolol_metoprolol_comparison.png)
+
+![Metoprolol PO 100 mg tartrate와 dose-normalized IV 비교](results/pk_metoprolol_po_iv.png)
+
+### 2. Clearance 과소예측 원인 규명 (`scripts/run_clearance_diagnosis.py`)
+
+1. **데이터셋 절단 및 상한 초과**: `Clearance_Microsome_AZ`(n=1,102)는 **26.0%가 하한 `3.0`**, **7.6%가 상한 `150.0`**에 절단돼 있다(중앙값 `12.73`, 평균 `34.22`). IV 관측치 역산 시 Propranolol의 필요 HLM 환산 `CLint,u`는 **`198.2 uL/min/mg`**로 데이터셋 상한(`150.0`)을 초과한다.
+2. **테스트셋 보정 감사 (`RF` vs `GIN+desc`)**: 고청소율 구간(`Y ≥ 50`)에서는 RF(`0.45x`)와 GIN+desc(`0.49x`) 모두 크게 압축된다. `GIN+desc`는 Huber loss로 저청소율 구간(`Y ≤ 5`)을 날카롭게 맞춰 Spearman을 이겼지만(`0.588` vs `0.509`), 학습셋 내 베타차단제 유사체들이 `Y = 3.0`에 몰려 있어 Propranolol·Metoprolol의 `CLint`를 더 낮게 끌어내렸다.
+3. **IVIVE 단계별 요인 분해 (`results/clearance_decomposition.csv`)**: Hallifax `fu_inc`와 문헌 `B/P`를 보정해도 격차의 15~20%만 회복된다(`24.6→29.8`, `31.0→30.5 L/h`). **문헌 실험값 HLM `CLint`와 문헌 `fu_p`를 직접 넣어도** 표준 IVIVE는 Propranolol `27.2 L/h`(0.45x), Metoprolol `41.2 L/h`(0.66x)에 그친다. 즉 **Propranolol은 NADPH 마이크로솜의 UGT 포합 누락 + 경험적 HLM IVIVE 과소예측(~4~5x)**이, **Metoprolol은 `PPBR_AZ` 저결합 실패(`fu_p` 0.626 vs 0.89) + 유사체 `Y=3.0` 편향 + HLM IVIVE 과소예측(~2.7x)**이 핵심 원인이다.
+
+![Clearance 과소예측 3단계 진단](results/clearance_diagnosis.png)
+
+---
+
 ## 한계 및 향후 과제
 
-* **단일 약물·단일 용량 검증**: 주 검증 세트가 Propranolol PO 80 mg single-dose 조건이므로, 보정된 `Caco-2 → Peff` intercept의 다른 약물/용량에 대한 external validity는 검증되지 않았다.
-* **`Tmax` 예측 오차**: 흡수를 단일 1차 속도상수 `ka` 하나로만 모델링해 관측 `Tmax` (1.5–3.0 h) 대비 시뮬레이션 `Tmax` (a priori 4.0 h, calibrated 0.78 h)가 어긋난다. **Transit compartment**를 추가하면 해결할 수 있는 구조적 한계임.
-* **Clearance 과소평가 및 다회 투여 한계**: IV 검증에서 모델의 clearance(24.6 L/h)가 관측 중앙값(61 L/h)보다 약 2.5배 낮게 나타나, steady-state 등 약물 축적 조건에서는 추가 보정 없이는 AUC가 과대예측된다.
+* **외부 검증 범위 (2개 베타차단제)**: Propranolol에서 보정한 `Caco-2 → Peff` 절편(`-1.55`)을 Metoprolol(15편 PO + 7곡선 IV)에 외부 적용해 AUC 93.3% 2배 이내를 확인했으나, 비-베타차단제·저추출 약물 등 다양한 화학 계열에 대한 일반화는 추가 검증이 필요하다.
+* **`Tmax` 예측 오차**: 흡수를 단일 1차 속도상수 `ka` 하나로만 모델링해 관측 `Tmax` (Propranolol 1.5–3.0 h, Metoprolol 1.0–1.5 h) 대비 시뮬레이션 `Tmax` (보정 후 0.56–0.78 h)가 어긋난다. **Transit compartment**를 추가하면 해결할 수 있는 구조적 한계임.
+* **Clearance 과소평가 및 흡수·소실 결합 한계**: Propranolol(24.6 vs 61.0 L/h)과 Metoprolol(31.0 vs 62.6 L/h) 모두 IV 청소율이 약 2~2.5배 과소예측되며, 원인은 (1) `Clearance_Microsome_AZ` 절단(26% @ 3.0, 상한 150.0) 및 고청소율 압축, (2) 표준 HLM IVIVE의 경험적 과소예측·UGT 미포착, (3) `PPBR_AZ` 저결합 실패(Metoprolol)의 복합 작용으로 규명되었다. `CL`만 경험적 배수(`3.5x`)로 올리면 낮은 `Fa`와 맞물려 경구 정상상태 AUC가 반대로 과소예측되므로 흡수(`Fa`)와 소실(`CLint`)의 동시 개선이 필요하다.
 * **동일 정보 기반 스태킹의 한계**: 1단(`desc+fp`)과 2단(`graph+desc`)이 사실상 같은 국소 구조 정보를 공유해 유의한 성능 이득이 없었다.
-* **Neural Network 분산 및 환경 제약**: Neural network는 tree model 대비 seed 간 std가 크며(`0.012–0.527` vs `0.002–0.062`), multi-GPU DDP(`scripts/train_ddp.py`)는 단일 GPU 환경 제약으로 미검증 상태임. 플랫폼 간 차이를 막기 위해 `lightgbm==4.7.0`, `scikit-learn==1.9.1`로 고정했다.
+* **Neural Network 분산 및 환경 제약**: Neural network는 tree model 대비 seed 간 std가 크며(`0.012–0.527` vs `0.002–0.062`), 특히 `Clearance`에서는 Huber loss로 인해 저청소율 구간 적합도가 높아진 반면 베타차단제 2종의 절대 예측값이 RF보다 더 낮게 수축했다. multi-GPU DDP(`scripts/train_ddp.py`)는 단일 GPU 환경 제약으로 미검증 상태임.
 
 **향후 개선 방향**
 
-1. **1단에 2단이 볼 수 없는 정보 주입**: 다른 assay(TDC ADMET group의 Lipophilicity, CYP 등)에 학습한 모델 출력이나 **conformer 기반 3D descriptor**를 1단 입력으로 추가 (동일 정보 재투입 변형은 이미 음성으로 확인됨)
-2. Gut **transit compartment** 도입을 통한 `Tmax` 예측 개선
-3. Stereoisomer pair가 train/test에 분리되지 않는 scaffold split 한계를 고려한 **chiral benchmark** 재설계 및 특수군(cirrhosis, infant, pregnancy) physiological parameter 확장
+1. **Clearance 절대값 보정 및 비-마이크로솜 경로 확장**: 절단(censored/Tobit) 손실·로그 스케일 타깃 학습과 간세포(`Clearance_Hepatocyte_AZ`, UGT 포함)·경험적 IVIVE 스케일링 결합
+2. Gut **transit compartment** 도입을 통한 `Tmax` 예측 개선 및 비-베타차단제 외부 약물 추가 검증
+3. **1단에 2단이 볼 수 없는 정보 주입**: 다른 assay(TDC ADMET group의 Lipophilicity, CYP 등)에 학습한 모델 출력이나 **conformer 기반 3D descriptor**를 1단 입력으로 추가
+4. Stereoisomer pair가 train/test에 분리되지 않는 scaffold split 한계를 고려한 **chiral benchmark** 재설계 및 특수군(간경변 시트 23, 비만 시트 131, 영아·임신) physiological parameter 확장
 
 ---
 
@@ -208,6 +246,8 @@ python scripts/run_sanity.py       # Known drugs sanity check
 python scripts/run_stack.py        # 2단 스태킹 실험 (3 tasks × 7 conditions × 5 seeds; 첫 실행 약 50분, meta_cache 사용 시 약 15분)
 python scripts/plot_stack.py       # 스태킹 ablation 및 2×2 interaction 그림 생성
 python scripts/run_stack_demo.py   # 예시 약물 8종 추론 점검
+python scripts/run_pbpk_models.py  # RF / GIN+desc / best_week2 -> Propranolol & Metoprolol PBPK 비교
+python scripts/run_clearance_diagnosis.py  # Clearance 테스트셋 보정 감사 및 단계별 요인 분해
 ```
 
 > 1단 OOF feature는 `results/meta_cache/`에 캐시되며, 캐시 키에는 입력 SMILES와 타깃 해시가 포함된다.
@@ -229,14 +269,16 @@ src/
   stack_predict.py   Inference for arbitrary SMILES via 2-stage stacking
   utils.py           Seed fixing, deterministic execution, result saving
 pbpk/
-  model.py           4-compartment mPBPK ODE & ADMET parameter conversion
-  predict_admet.py   Target ADMET prediction (retraining excluding leaked molecules)
-  observed.py        Published human PK Excel parsing (explicit curve manifest)
-scripts/             check_env, smoke_test, run_baseline, run_models, train_ddp,
-                     run_pbpk, run_chirality, run_sensitivity, run_sanity,
-                     run_stack, run_stack_demo, plot_stack
-notebooks/           01_rdkit_intro.ipynb
-docs/                Setup guides & weekly experiment notes (00~06)
+  model.py                4-compartment mPBPK ODE, ADMET parameter conversion & Hallifax fu_inc
+  predict_admet.py        Target ADMET prediction (RF / GIN+desc / best_week2, excluding leaked molecules)
+  observed.py             Published Propranolol human PK Excel parsing (explicit curve manifest)
+  observed_metoprolol.py  Metoprolol human PK tidy dataset loader & explicit curve manifest (35 curves)
+scripts/                  check_env, smoke_test, run_baseline, run_models, train_ddp,
+                          run_pbpk, run_pbpk_models, run_clearance_diagnosis,
+                          run_chirality, run_sensitivity, run_sanity,
+                          run_stack, run_stack_demo, plot_stack
+notebooks/                01_rdkit_intro.ipynb
+docs/                     Setup guides & weekly experiment notes (00~07)
 data/ results/       Observed PK data, benchmark tables, meta_cache & simulation/ablation plots
 ```
 

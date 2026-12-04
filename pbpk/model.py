@@ -85,18 +85,43 @@ def fu_from_ppbr(ppbr_percent: float) -> float:
     return float(np.clip(fu, 1e-4, 1.0))
 
 
-def clint_liver_L_h(clint_microsome_uL_min_mg: float, phys: Physiology = PHYS) -> float:
+def fu_inc_hallifax(logp_or_logd: float, c_mic_mg_mL: float = 0.5) -> float:
+    """미세소체 비특이적 결합 보정용 비결합분율 fu_inc (Hallifax & Houston, 2006).
+
+    표준 IVIVE에서 측정된 외관 고유청소율 CLint,app는 미세소체 단백질·인지질에
+    비특이적으로 결합한 분율을 포함하므로, 진 고유청소율은 CLint,u = CLint,app / fu_inc 다.
+
+        log10((1 - fu_inc) / fu_inc) = 0.072 * logP^2 + 0.067 * logP - 1.126  (1 mg/mL 기준)
+        fu_inc(C_mic) = 1 / (1 + C_mic * 10^(0.072*logP^2 + 0.067*logP - 1.126))
+
+    염기성 약물(Propranolol, Metoprolol)에는 logD7.4 대신 logP를 쓰는 것이
+    원 논문(Hallifax & Houston 2006, DMD 34:724)의 권장 방식이다.
+    """
+    lp = float(logp_or_logd)
+    ratio_1mg = 10.0 ** (0.072 * lp * lp + 0.067 * lp - 1.126)
+    fu_inc = 1.0 / (1.0 + float(c_mic_mg_mL) * ratio_1mg)
+    return float(np.clip(fu_inc, 1e-3, 1.0))
+
+
+def clint_liver_L_h(
+    clint_microsome_uL_min_mg: float,
+    phys: Physiology = PHYS,
+    fu_inc: float = 1.0,
+) -> float:
     """마이크로솜 고유청소율(uL/min/mg protein) -> 간 전체 고유청소율(L/h).
 
     교과서적인 IVIVE 스케일업이다. 곱하는 값은 두 개뿐이고 둘 다 생리값이다.
 
-        uL/min/mg  ×  MPPGL(mg/g liver)  ×  liver weight(g)  =  uL/min
+        (uL/min/mg / fu_inc)  ×  MPPGL(mg/g liver)  ×  liver weight(g)  =  uL/min
         그 뒤 단위만 L/h로 바꾼다.
 
-    MPPGL(간 1g당 미세소체 단백질)은 45 mg/g을 쓴다. 문헌 범위는 30~60이고,
-    여기에 비례해서 결과가 움직인다. 민감도 분석 대상이다.
+    기본값 fu_inc=1.0은 기존 3주차 a priori 계산과 완전히 동일하다.
     """
-    uL_min = float(clint_microsome_uL_min_mg) * phys.mppgl_mg_g * phys.liver_weight_g
+    uL_min = (
+        (float(clint_microsome_uL_min_mg) / float(fu_inc))
+        * phys.mppgl_mg_g
+        * phys.liver_weight_g
+    )
     return uL_min * 60.0 / 1e6  # uL/min -> L/h
 
 
@@ -241,6 +266,7 @@ def params_from_admet(
     phys: Physiology = PHYS,
     peff_intercept: float | None = None,
     peff_slope: float | None = None,
+    fu_inc: float = 1.0,
 ) -> DrugParams:
     """세 ADMET 예측값을 모델 파라미터로 바꾼다.
 
@@ -251,11 +277,11 @@ def params_from_admet(
     그 값으로 바꾼다. 절편은 보정 실험(`run_pbpk.py`), 기울기는 민감도
     분석(`run_sensitivity.py`)에서 쓴다. 기본값(None)이면 a priori 상수다.
 
-    MPPGL은 `phys`에 들어 있다. 흔들려면 `dataclasses.replace(PHYS,
-    mppgl_mg_g=...)`로 만든 Physiology를 넘긴다.
+    MPPGL·blood_plasma_ratio는 `phys`에 들어 있다. 흔들려면 `dataclasses.replace(PHYS, ...)`
+    로 만든 Physiology를 넘긴다. fu_inc는 미세소체 비특이적 결합 보정 계수다(기본 1.0).
     """
     fu = fu_from_ppbr(ppbr_percent)
-    clint = clint_liver_L_h(clearance_microsome, phys)
+    clint = clint_liver_L_h(clearance_microsome, phys, fu_inc=fu_inc)
     peff = peff_from_caco2(
         caco2_log_papp, intercept=peff_intercept, slope=peff_slope
     )
@@ -269,6 +295,7 @@ def params_from_admet(
             "kp": f"MolLogP {logp:.2f}, fu {fu:.4f} -> Kp={kp:.2f} (RDKit 계산 logP)",
             "fu": f"PPBR_AZ {ppbr_percent:.2f}% -> fu={fu:.4f}",
             "clint_L_h": (f"Clearance_Microsome_AZ {clearance_microsome:.2f} uL/min/mg"
+                          f" / fu_inc {fu_inc:.3f}"
                           f" x MPPGL {phys.mppgl_mg_g:.0f} mg/g"
                           f" -> {clint:.1f} L/h"),
             "ka_h": (f"Caco2_Wang logPapp {caco2_log_papp:.3f}"

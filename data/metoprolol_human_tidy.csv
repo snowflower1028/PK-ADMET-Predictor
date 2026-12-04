@@ -1,0 +1,368 @@
+curve_id,dataset,study,sheet,arm,analyte,population,route,dose_mg,dose_tartrate_mg,regimen,tau_h,infusion_h,time_h,conc_ug_L,journal,note
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,0.25,21.7354075776088,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,0.383333,17.8106744891875,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,0.5,15.1874584986,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,0.583333,14.4484076041785,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,0.683333,13.3412256593679,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,0.85,11.9552618237633,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,1.016667,11.7165529826952,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,1.166667,10.8177183535386,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,1.533333,10.3894028012352,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,1.85,9.30780874282813,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,2.2,8.763473,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,3.183333,7.17094652216264,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,4.2,5.52753904472819,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,5.2,5.04586432575233,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,6.183333,3.88971272789222,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,7.2,3.21448087893148,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,8.2,2.60422230050906,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,10.183333,1.5019985864126,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+23-IV5,iv,Regårdh 1974,col_2,"5 mg tartrate, 10 min infusion (n=5)",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,12.166667,1.01572556918608,23_Regårdh CG (1974),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,0.008333,0.01,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,0.333333,94.27,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,0.666667,151.2,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,1.0,192.31,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,1.333333,196.51,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,1.666667,230.87,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,2.0,251.1,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,2.5,282.71,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,3.0,208.64,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,3.5,181.39,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,4.0,159.21,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,5.0,127.51,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,6.0,101.5,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,8.0,71.0,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+39-IV89,iv,Godbillon 1985,col_10,"88.7 mg tartrate, 150 min infusion",total,healthy,IV,69.296875,88.7,single,,2.5,10.0,51.89,39_Godbillon et al. (1985),2.5 h(150 min)에 정확히 Cmax 도달 -> 원표 시간은 주입 시작 기준
+47-IV5,iv,Johnsson 1975,col_21,"5 mg tartrate, 10 min infusion",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,0.333333,11.42459218,47_Johnsson et al. (1975),
+47-IV5,iv,Johnsson 1975,col_21,"5 mg tartrate, 10 min infusion",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,1.933333,8.27,47_Johnsson et al. (1975),
+47-IV5,iv,Johnsson 1975,col_21,"5 mg tartrate, 10 min infusion",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,3.433333,6.5,47_Johnsson et al. (1975),
+47-IV5,iv,Johnsson 1975,col_21,"5 mg tartrate, 10 min infusion",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,4.916667,3.57,47_Johnsson et al. (1975),
+47-IV5,iv,Johnsson 1975,col_21,"5 mg tartrate, 10 min infusion",total,healthy,IV,3.90625,5.0,single,,0.16666666666666666,6.4,2.61,47_Johnsson et al. (1975),
+47-IV10,iv,Johnsson 1975,col_22,"10 mg tartrate, 10 min infusion",total,healthy,IV,7.8125,10.0,single,,0.16666666666666666,0.333333,30.81,47_Johnsson et al. (1975),
+47-IV10,iv,Johnsson 1975,col_22,"10 mg tartrate, 10 min infusion",total,healthy,IV,7.8125,10.0,single,,0.16666666666666666,1.933333,21.03,47_Johnsson et al. (1975),
+47-IV10,iv,Johnsson 1975,col_22,"10 mg tartrate, 10 min infusion",total,healthy,IV,7.8125,10.0,single,,0.16666666666666666,3.433333,15.73,47_Johnsson et al. (1975),
+47-IV10,iv,Johnsson 1975,col_22,"10 mg tartrate, 10 min infusion",total,healthy,IV,7.8125,10.0,single,,0.16666666666666666,4.916667,9.96,47_Johnsson et al. (1975),
+47-IV10,iv,Johnsson 1975,col_22,"10 mg tartrate, 10 min infusion",total,healthy,IV,7.8125,10.0,single,,0.16666666666666666,6.4,6.52,47_Johnsson et al. (1975),
+47-IV15,iv,Johnsson 1975,col_23,"15 mg tartrate, 10 min infusion",total,healthy,IV,11.71875,15.0,single,,0.16666666666666666,0.333333,43.0,47_Johnsson et al. (1975),
+47-IV15,iv,Johnsson 1975,col_23,"15 mg tartrate, 10 min infusion",total,healthy,IV,11.71875,15.0,single,,0.16666666666666666,1.933333,30.86,47_Johnsson et al. (1975),
+47-IV15,iv,Johnsson 1975,col_23,"15 mg tartrate, 10 min infusion",total,healthy,IV,11.71875,15.0,single,,0.16666666666666666,3.433333,22.33,47_Johnsson et al. (1975),
+47-IV15,iv,Johnsson 1975,col_23,"15 mg tartrate, 10 min infusion",total,healthy,IV,11.71875,15.0,single,,0.16666666666666666,4.916667,15.37,47_Johnsson et al. (1975),
+47-IV15,iv,Johnsson 1975,col_23,"15 mg tartrate, 10 min infusion",total,healthy,IV,11.71875,15.0,single,,0.16666666666666666,6.4,10.76,47_Johnsson et al. (1975),
+47-IV20,iv,Johnsson 1975,col_24,"20 mg tartrate, 10 min infusion",total,healthy,IV,15.625,20.0,single,,0.16666666666666666,0.333333,56.62,47_Johnsson et al. (1975),
+47-IV20,iv,Johnsson 1975,col_24,"20 mg tartrate, 10 min infusion",total,healthy,IV,15.625,20.0,single,,0.16666666666666666,1.933333,40.63,47_Johnsson et al. (1975),
+47-IV20,iv,Johnsson 1975,col_24,"20 mg tartrate, 10 min infusion",total,healthy,IV,15.625,20.0,single,,0.16666666666666666,3.433333,31.69,47_Johnsson et al. (1975),
+47-IV20,iv,Johnsson 1975,col_24,"20 mg tartrate, 10 min infusion",total,healthy,IV,15.625,20.0,single,,0.16666666666666666,4.916667,19.74,47_Johnsson et al. (1975),
+47-IV20,iv,Johnsson 1975,col_24,"20 mg tartrate, 10 min infusion",total,healthy,IV,15.625,20.0,single,,0.16666666666666666,6.4,13.36,47_Johnsson et al. (1975),
+48-IV50,iv,Kelly 1985,col_26,"50 mg tartrate, 10 min infusion (Study 1, pre-ranitidine)",total,healthy,IV,39.0625,50.0,single,,0.16666666666666666,0.25,306.5,48_Kelly et al. (1985),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+48-IV50,iv,Kelly 1985,col_26,"50 mg tartrate, 10 min infusion (Study 1, pre-ranitidine)",total,healthy,IV,39.0625,50.0,single,,0.16666666666666666,0.666667,143.33,48_Kelly et al. (1985),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+48-IV50,iv,Kelly 1985,col_26,"50 mg tartrate, 10 min infusion (Study 1, pre-ranitidine)",total,healthy,IV,39.0625,50.0,single,,0.16666666666666666,1.166667,112.24,48_Kelly et al. (1985),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+48-IV50,iv,Kelly 1985,col_26,"50 mg tartrate, 10 min infusion (Study 1, pre-ranitidine)",total,healthy,IV,39.0625,50.0,single,,0.16666666666666666,1.666667,86.31,48_Kelly et al. (1985),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+48-IV50,iv,Kelly 1985,col_26,"50 mg tartrate, 10 min infusion (Study 1, pre-ranitidine)",total,healthy,IV,39.0625,50.0,single,,0.16666666666666666,2.166667,74.59,48_Kelly et al. (1985),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+48-IV50,iv,Kelly 1985,col_26,"50 mg tartrate, 10 min infusion (Study 1, pre-ranitidine)",total,healthy,IV,39.0625,50.0,single,,0.16666666666666666,3.166667,58.05,48_Kelly et al. (1985),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+48-IV50,iv,Kelly 1985,col_26,"50 mg tartrate, 10 min infusion (Study 1, pre-ranitidine)",total,healthy,IV,39.0625,50.0,single,,0.16666666666666666,4.166667,45.49,48_Kelly et al. (1985),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+48-IV50,iv,Kelly 1985,col_26,"50 mg tartrate, 10 min infusion (Study 1, pre-ranitidine)",total,healthy,IV,39.0625,50.0,single,,0.16666666666666666,6.166667,22.22,48_Kelly et al. (1985),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+48-IV50,iv,Kelly 1985,col_26,"50 mg tartrate, 10 min infusion (Study 1, pre-ranitidine)",total,healthy,IV,39.0625,50.0,single,,0.16666666666666666,8.166667,12.79,48_Kelly et al. (1985),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+48-IV50,iv,Kelly 1985,col_26,"50 mg tartrate, 10 min infusion (Study 1, pre-ranitidine)",total,healthy,IV,39.0625,50.0,single,,0.16666666666666666,12.166667,5.24,48_Kelly et al. (1985),"첫 채혈(5 min) 이후 단조감소 -> 원표 시간은 주입 종료 기준, 10 min 보정"
+26-PO100,po_single,Turpault 2009,col_4,"100 mg alone (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,0.008333,0.737327189,26_Turpault et al. (2009),
+26-PO100,po_single,Turpault 2009,col_4,"100 mg alone (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,0.483333,39.44700461,26_Turpault et al. (2009),
+26-PO100,po_single,Turpault 2009,col_4,"100 mg alone (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,1.05,91.79723502,26_Turpault et al. (2009),
+26-PO100,po_single,Turpault 2009,col_4,"100 mg alone (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,1.983333,77.41935484,26_Turpault et al. (2009),
+26-PO100,po_single,Turpault 2009,col_4,"100 mg alone (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,2.983333,68.94009217,26_Turpault et al. (2009),
+26-PO100,po_single,Turpault 2009,col_4,"100 mg alone (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,4.066667,53.4562212,26_Turpault et al. (2009),
+26-PO100,po_single,Turpault 2009,col_4,"100 mg alone (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,5.983333,34.28571429,26_Turpault et al. (2009),
+26-PO100,po_single,Turpault 2009,col_4,"100 mg alone (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,8.0,20.64516129,26_Turpault et al. (2009),
+26-PO100,po_single,Turpault 2009,col_4,"100 mg alone (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,12.016667,7.373271889,26_Turpault et al. (2009),
+26-PO100,po_single,Turpault 2009,col_4,"100 mg alone (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,23.883333,0.368663594,26_Turpault et al. (2009),
+26-PO100,po_single,Turpault 2009,col_4,"100 mg alone (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,47.916667,0.368663594,26_Turpault et al. (2009),
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,0.333333,9.13,"35_Bae et al., (2014)",
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,0.666667,123.57,"35_Bae et al., (2014)",
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,1.0,176.77,"35_Bae et al., (2014)",
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,1.5,146.89,"35_Bae et al., (2014)",
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,2.0,106.55,"35_Bae et al., (2014)",
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,3.0,79.23,"35_Bae et al., (2014)",
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,4.0,62.66,"35_Bae et al., (2014)",
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,5.0,41.18,"35_Bae et al., (2014)",
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,6.0,30.62,"35_Bae et al., (2014)",
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,8.0,19.88,"35_Bae et al., (2014)",
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,10.0,10.46,"35_Bae et al., (2014)",
+35-PO100,po_single,Bae 2014,col_6,100 mg (Korean male),total,healthy,PO,78.125,100.0,single,,0.0,12.0,6.15,"35_Bae et al., (2014)",
+36-PO100,po_single,Bennett 1982,col_7,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,0.5,32.12,"36_ BENNETT et al., (1982)",
+36-PO100,po_single,Bennett 1982,col_7,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,0.75,95.83,"36_ BENNETT et al., (1982)",
+36-PO100,po_single,Bennett 1982,col_7,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,1.0,131.4,"36_ BENNETT et al., (1982)",
+36-PO100,po_single,Bennett 1982,col_7,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,1.5,145.25,"36_ BENNETT et al., (1982)",
+36-PO100,po_single,Bennett 1982,col_7,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,2.0,116.13,"36_ BENNETT et al., (1982)",
+36-PO100,po_single,Bennett 1982,col_7,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,3.0,85.06,"36_ BENNETT et al., (1982)",
+36-PO100,po_single,Bennett 1982,col_7,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,4.0,73.25,"36_ BENNETT et al., (1982)",
+36-PO100,po_single,Bennett 1982,col_7,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,6.0,45.68,"36_ BENNETT et al., (1982)",
+36-PO100,po_single,Bennett 1982,col_7,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,8.0,31.44,"36_ BENNETT et al., (1982)",
+36-PO100,po_single,Bennett 1982,col_7,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,12.0,18.28,"36_ BENNETT et al., (1982)",
+37-PO100-SD,po_single,Chellingsworth 1988,col_8,"100 mg single with placebo (6F, 6M)",total,healthy,PO,78.125,100.0,single,,0.0,0.5,31.59,"37_Chellingsworth et al., (1988)",
+37-PO100-SD,po_single,Chellingsworth 1988,col_8,"100 mg single with placebo (6F, 6M)",total,healthy,PO,78.125,100.0,single,,0.0,1.0,125.68,"37_Chellingsworth et al., (1988)",
+37-PO100-SD,po_single,Chellingsworth 1988,col_8,"100 mg single with placebo (6F, 6M)",total,healthy,PO,78.125,100.0,single,,0.0,1.5,158.12,"37_Chellingsworth et al., (1988)",
+37-PO100-SD,po_single,Chellingsworth 1988,col_8,"100 mg single with placebo (6F, 6M)",total,healthy,PO,78.125,100.0,single,,0.0,2.0,155.55,"37_Chellingsworth et al., (1988)",
+37-PO100-SD,po_single,Chellingsworth 1988,col_8,"100 mg single with placebo (6F, 6M)",total,healthy,PO,78.125,100.0,single,,0.0,3.0,152.91,"37_Chellingsworth et al., (1988)",
+37-PO100-SD,po_single,Chellingsworth 1988,col_8,"100 mg single with placebo (6F, 6M)",total,healthy,PO,78.125,100.0,single,,0.0,4.0,132.77,"37_Chellingsworth et al., (1988)",
+37-PO100-SD,po_single,Chellingsworth 1988,col_8,"100 mg single with placebo (6F, 6M)",total,healthy,PO,78.125,100.0,single,,0.0,6.0,98.33,"37_Chellingsworth et al., (1988)",
+37-PO100-SD,po_single,Chellingsworth 1988,col_8,"100 mg single with placebo (6F, 6M)",total,healthy,PO,78.125,100.0,single,,0.0,8.0,107.22,"37_Chellingsworth et al., (1988)",
+37-PO100-SD,po_single,Chellingsworth 1988,col_8,"100 mg single with placebo (6F, 6M)",total,healthy,PO,78.125,100.0,single,,0.0,12.0,65.82,"37_Chellingsworth et al., (1988)",
+41-PO100,po_single,Hemeryck 2000,col_11,100 mg (White male),total,healthy,PO,78.125,100.0,single,,0.0,0.5,44.35,"41_Hemeryck et al., (2000)",
+41-PO100,po_single,Hemeryck 2000,col_11,100 mg (White male),total,healthy,PO,78.125,100.0,single,,0.0,1.0,124.29,"41_Hemeryck et al., (2000)",
+41-PO100,po_single,Hemeryck 2000,col_11,100 mg (White male),total,healthy,PO,78.125,100.0,single,,0.0,1.5,96.52,"41_Hemeryck et al., (2000)",
+41-PO100,po_single,Hemeryck 2000,col_11,100 mg (White male),total,healthy,PO,78.125,100.0,single,,0.0,2.0,75.71,"41_Hemeryck et al., (2000)",
+41-PO100,po_single,Hemeryck 2000,col_11,100 mg (White male),total,healthy,PO,78.125,100.0,single,,0.0,3.0,51.45,"41_Hemeryck et al., (2000)",
+41-PO100,po_single,Hemeryck 2000,col_11,100 mg (White male),total,healthy,PO,78.125,100.0,single,,0.0,4.0,42.69,"41_Hemeryck et al., (2000)",
+41-PO100,po_single,Hemeryck 2000,col_11,100 mg (White male),total,healthy,PO,78.125,100.0,single,,0.0,6.0,28.94,"41_Hemeryck et al., (2000)",
+42-PO100,po_single,Houtzagers 1982,col_12,100 mg (male & female),total,healthy,PO,78.125,100.0,single,,0.0,0.008333,1.41,"42_Houtzagers et al., (1982)",
+42-PO100,po_single,Houtzagers 1982,col_12,100 mg (male & female),total,healthy,PO,78.125,100.0,single,,0.0,0.5,68.24,"42_Houtzagers et al., (1982)",
+42-PO100,po_single,Houtzagers 1982,col_12,100 mg (male & female),total,healthy,PO,78.125,100.0,single,,0.0,1.0,154.83,"42_Houtzagers et al., (1982)",
+42-PO100,po_single,Houtzagers 1982,col_12,100 mg (male & female),total,healthy,PO,78.125,100.0,single,,0.0,1.5,141.69,"42_Houtzagers et al., (1982)",
+42-PO100,po_single,Houtzagers 1982,col_12,100 mg (male & female),total,healthy,PO,78.125,100.0,single,,0.0,2.0,119.14,"42_Houtzagers et al., (1982)",
+42-PO100,po_single,Houtzagers 1982,col_12,100 mg (male & female),total,healthy,PO,78.125,100.0,single,,0.0,3.0,97.09,"42_Houtzagers et al., (1982)",
+42-PO100,po_single,Houtzagers 1982,col_12,100 mg (male & female),total,healthy,PO,78.125,100.0,single,,0.0,4.5,77.89,"42_Houtzagers et al., (1982)",
+42-PO100,po_single,Houtzagers 1982,col_12,100 mg (male & female),total,healthy,PO,78.125,100.0,single,,0.0,6.0,61.51,"42_Houtzagers et al., (1982)",
+42-PO100,po_single,Houtzagers 1982,col_12,100 mg (male & female),total,healthy,PO,78.125,100.0,single,,0.0,8.0,39.52,"42_Houtzagers et al., (1982)",
+42-PO100,po_single,Houtzagers 1982,col_12,100 mg (male & female),total,healthy,PO,78.125,100.0,single,,0.0,24.0,11.85,"42_Houtzagers et al., (1982)",
+42-PO100,po_single,Houtzagers 1982,col_12,100 mg (male & female),total,healthy,PO,78.125,100.0,single,,0.0,25.0,13.29,"42_Houtzagers et al., (1982)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,0.008333,0.02,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,0.5,35.44,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,1.0,96.48,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,1.5,102.02,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,2.0,89.75,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,2.5,80.76,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,3.0,71.76,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,4.0,62.37,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,5.0,49.71,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,6.0,36.22,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,8.0,26.04,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,10.0,15.04,"43_Huang et al., (2001)",
+43-PO100,po_single,Huang 2001,col_13,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,12.0,7.93,"43_Huang et al., (2001)",
+44-PO100,po_single,Jack 1982,col_14,100 mg,total,healthy,PO,78.125,100.0,single,,0.0,0.008333,2.08,"44_Jack et al., (1982)",
+44-PO100,po_single,Jack 1982,col_14,100 mg,total,healthy,PO,78.125,100.0,single,,0.0,0.5,27.14,"44_Jack et al., (1982)",
+44-PO100,po_single,Jack 1982,col_14,100 mg,total,healthy,PO,78.125,100.0,single,,0.0,1.0,98.13,"44_Jack et al., (1982)",
+44-PO100,po_single,Jack 1982,col_14,100 mg,total,healthy,PO,78.125,100.0,single,,0.0,1.5,151.38,"44_Jack et al., (1982)",
+44-PO100,po_single,Jack 1982,col_14,100 mg,total,healthy,PO,78.125,100.0,single,,0.0,2.0,163.36,"44_Jack et al., (1982)",
+44-PO100,po_single,Jack 1982,col_14,100 mg,total,healthy,PO,78.125,100.0,single,,0.0,3.0,158.1,"44_Jack et al., (1982)",
+44-PO100,po_single,Jack 1982,col_14,100 mg,total,healthy,PO,78.125,100.0,single,,0.0,4.0,137.17,"44_Jack et al., (1982)",
+44-PO100,po_single,Jack 1982,col_14,100 mg,total,healthy,PO,78.125,100.0,single,,0.0,6.0,87.48,"44_Jack et al., (1982)",
+44-PO100,po_single,Jack 1982,col_14,100 mg,total,healthy,PO,78.125,100.0,single,,0.0,8.0,62.33,"44_Jack et al., (1982)",
+44-PO100,po_single,Jack 1982,col_14,100 mg,total,healthy,PO,78.125,100.0,single,,0.0,12.0,26.65,"44_Jack et al., (1982)",
+44-PO100,po_single,Jack 1982,col_14,100 mg,total,healthy,PO,78.125,100.0,single,,0.0,24.0,7.35,"44_Jack et al., (1982)",
+45-PO100,po_single,Jin 2008,col_15,"100 mg (Korean, M & F)",total,healthy,PO,78.125,100.0,single,,0.0,0.25,12.28752,45_Jin SK et al. (2008),
+45-PO100,po_single,Jin 2008,col_15,"100 mg (Korean, M & F)",total,healthy,PO,78.125,100.0,single,,0.0,0.5,49.41585,45_Jin SK et al. (2008),
+45-PO100,po_single,Jin 2008,col_15,"100 mg (Korean, M & F)",total,healthy,PO,78.125,100.0,single,,0.0,1.0,105.214,45_Jin SK et al. (2008),
+45-PO100,po_single,Jin 2008,col_15,"100 mg (Korean, M & F)",total,healthy,PO,78.125,100.0,single,,0.0,1.5,84.1216,45_Jin SK et al. (2008),
+45-PO100,po_single,Jin 2008,col_15,"100 mg (Korean, M & F)",total,healthy,PO,78.125,100.0,single,,0.0,2.0,78.50425,45_Jin SK et al. (2008),
+45-PO100,po_single,Jin 2008,col_15,"100 mg (Korean, M & F)",total,healthy,PO,78.125,100.0,single,,0.0,3.0,57.57715,45_Jin SK et al. (2008),
+45-PO100,po_single,Jin 2008,col_15,"100 mg (Korean, M & F)",total,healthy,PO,78.125,100.0,single,,0.0,4.0,46.01725,45_Jin SK et al. (2008),
+45-PO100,po_single,Jin 2008,col_15,"100 mg (Korean, M & F)",total,healthy,PO,78.125,100.0,single,,0.0,6.0,26.06366,45_Jin SK et al. (2008),
+45-PO100,po_single,Jin 2008,col_15,"100 mg (Korean, M & F)",total,healthy,PO,78.125,100.0,single,,0.0,8.0,19.43303,45_Jin SK et al. (2008),
+45-PO100,po_single,Jin 2008,col_15,"100 mg (Korean, M & F)",total,healthy,PO,78.125,100.0,single,,0.0,12.0,8.790702,45_Jin SK et al. (2008),
+47-PO100,po_single,Johnsson 1975,col_20,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,0.166667,9.189224635,47_Johnsson et al. (1975),
+47-PO100,po_single,Johnsson 1975,col_20,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,0.5,83.42715377,47_Johnsson et al. (1975),
+47-PO100,po_single,Johnsson 1975,col_20,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,1.0,117.2547277,47_Johnsson et al. (1975),
+47-PO100,po_single,Johnsson 1975,col_20,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,1.5,111.4135904,47_Johnsson et al. (1975),
+47-PO100,po_single,Johnsson 1975,col_20,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,2.0,101.7588994,47_Johnsson et al. (1975),
+47-PO100,po_single,Johnsson 1975,col_20,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,2.5,96.99689844,47_Johnsson et al. (1975),
+47-PO100,po_single,Johnsson 1975,col_20,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,3.0,86.14812579,47_Johnsson et al. (1975),
+47-PO100,po_single,Johnsson 1975,col_20,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,4.0,73.53838693,47_Johnsson et al. (1975),
+47-PO100,po_single,Johnsson 1975,col_20,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,6.0,50.67993772,47_Johnsson et al. (1975),
+48-PO100-SD,po_single,Kelly 1985,col_25,"100 mg single (Study 1, pre-ranitidine)",total,healthy,PO,78.125,100.0,single,,0.0,0.5,20.43,48_Kelly et al. (1985),
+48-PO100-SD,po_single,Kelly 1985,col_25,"100 mg single (Study 1, pre-ranitidine)",total,healthy,PO,78.125,100.0,single,,0.0,1.0,67.53,48_Kelly et al. (1985),
+48-PO100-SD,po_single,Kelly 1985,col_25,"100 mg single (Study 1, pre-ranitidine)",total,healthy,PO,78.125,100.0,single,,0.0,1.5,69.44,48_Kelly et al. (1985),
+48-PO100-SD,po_single,Kelly 1985,col_25,"100 mg single (Study 1, pre-ranitidine)",total,healthy,PO,78.125,100.0,single,,0.0,2.0,67.7,48_Kelly et al. (1985),
+48-PO100-SD,po_single,Kelly 1985,col_25,"100 mg single (Study 1, pre-ranitidine)",total,healthy,PO,78.125,100.0,single,,0.0,3.0,69.77,48_Kelly et al. (1985),
+48-PO100-SD,po_single,Kelly 1985,col_25,"100 mg single (Study 1, pre-ranitidine)",total,healthy,PO,78.125,100.0,single,,0.0,4.0,62.98,48_Kelly et al. (1985),
+48-PO100-SD,po_single,Kelly 1985,col_25,"100 mg single (Study 1, pre-ranitidine)",total,healthy,PO,78.125,100.0,single,,0.0,6.0,31.6,48_Kelly et al. (1985),
+48-PO100-SD,po_single,Kelly 1985,col_25,"100 mg single (Study 1, pre-ranitidine)",total,healthy,PO,78.125,100.0,single,,0.0,8.0,18.87,48_Kelly et al. (1985),
+48-PO100-SD,po_single,Kelly 1985,col_25,"100 mg single (Study 1, pre-ranitidine)",total,healthy,PO,78.125,100.0,single,,0.0,12.0,7.07,48_Kelly et al. (1985),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,0.25,11.03,49_Krauwinkel et al. (2013/2014),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,0.5,90.51,49_Krauwinkel et al. (2013/2014),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,1.0,121.43,49_Krauwinkel et al. (2013/2014),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,1.5,91.6,49_Krauwinkel et al. (2013/2014),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,2.0,72.06,49_Krauwinkel et al. (2013/2014),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,2.5,60.2,49_Krauwinkel et al. (2013/2014),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,3.0,51.5,49_Krauwinkel et al. (2013/2014),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,4.0,38.16,49_Krauwinkel et al. (2013/2014),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,6.0,24.48,49_Krauwinkel et al. (2013/2014),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,8.0,16.58,49_Krauwinkel et al. (2013/2014),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,10.0,10.2,49_Krauwinkel et al. (2013/2014),
+49-PO100,po_single,Krauwinkel 2014,col_28,100 mg (male),total,healthy,PO,78.125,100.0,single,,0.0,12.0,5.21,49_Krauwinkel et al. (2013/2014),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,0.5,46.98,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,0.75,109.48,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,1.0,121.11,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,1.5,109.97,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,2.0,92.52,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,2.5,86.22,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,3.0,75.08,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,4.0,59.59,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,5.0,47.48,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,6.0,36.81,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,8.0,25.2,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,12.0,11.13,50_Krösser et al. (2006),
+50-PO100,po_single,Krösser 2006,col_29,100 mg single with placebo (day 4),total,healthy,PO,78.125,100.0,single,,0.0,24.0,1.45,50_Krösser et al. (2006),
+54-PO100,po_single,Seeringer 2008,col_33,"100 mg (5 points, t>=2h)",total,healthy,PO,78.125,100.0,single,,0.0,2.0,102.11,54_Seeringer et al. (2008),
+54-PO100,po_single,Seeringer 2008,col_33,"100 mg (5 points, t>=2h)",total,healthy,PO,78.125,100.0,single,,0.0,4.0,56.06,54_Seeringer et al. (2008),
+54-PO100,po_single,Seeringer 2008,col_33,"100 mg (5 points, t>=2h)",total,healthy,PO,78.125,100.0,single,,0.0,6.0,34.18,54_Seeringer et al. (2008),
+54-PO100,po_single,Seeringer 2008,col_33,"100 mg (5 points, t>=2h)",total,healthy,PO,78.125,100.0,single,,0.0,10.0,12.44,54_Seeringer et al. (2008),
+54-PO100,po_single,Seeringer 2008,col_33,"100 mg (5 points, t>=2h)",total,healthy,PO,78.125,100.0,single,,0.0,24.0,2.97,54_Seeringer et al. (2008),
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,0.008333,0.01,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,0.5,42.7,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,1.0,135.88,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,1.5,119.35,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,2.0,116.42,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,2.5,113.49,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,3.0,104.73,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,4.0,88.19,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,6.0,56.07,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,8.0,40.45,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,10.0,26.78,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,12.0,15.05,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,16.0,7.12,"59_Qian et al., 2024",
+59-PO100,po_single,Qian 2024,col_36,100 mg (F & M),total,healthy,PO,78.125,100.0,single,,0.0,24.0,0.97,"59_Qian et al., 2024",
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,0.333333,1.51,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,0.516667,4.07,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,0.666667,4.56,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,0.866667,5.29,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,1.033333,5.48,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,1.266667,4.29,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,1.533333,4.25,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,1.766667,3.86,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,2.033333,3.69,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,2.533333,3.41,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,3.016667,2.99,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,4.033333,2.51,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,5.016667,1.86,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,6.016667,1.49,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,7.016667,1.38,23_Regårdh CG (1974),
+23-PO5,po_single,Regårdh 1974,col_3,5 mg tartrate (n=5),total,healthy,PO,3.90625,5.0,single,,0.0,8.033333,0.92,23_Regårdh CG (1974),
+46-PO200-B,po_single,Johnson & Burlew 1996,col_16,200 mg (Black male),total,healthy,PO,156.25,200.0,single,,0.0,0.5,80.25,"46_Johnson and Burlew, (1996)",
+46-PO200-B,po_single,Johnson & Burlew 1996,col_16,200 mg (Black male),total,healthy,PO,156.25,200.0,single,,0.0,1.0,251.65,"46_Johnson and Burlew, (1996)",
+46-PO200-B,po_single,Johnson & Burlew 1996,col_16,200 mg (Black male),total,healthy,PO,156.25,200.0,single,,0.0,1.5,284.51,"46_Johnson and Burlew, (1996)",
+46-PO200-B,po_single,Johnson & Burlew 1996,col_16,200 mg (Black male),total,healthy,PO,156.25,200.0,single,,0.0,2.0,246.55,"46_Johnson and Burlew, (1996)",
+46-PO200-B,po_single,Johnson & Burlew 1996,col_16,200 mg (Black male),total,healthy,PO,156.25,200.0,single,,0.0,3.0,195.25,"46_Johnson and Burlew, (1996)",
+46-PO200-B,po_single,Johnson & Burlew 1996,col_16,200 mg (Black male),total,healthy,PO,156.25,200.0,single,,0.0,4.0,160.39,"46_Johnson and Burlew, (1996)",
+46-PO200-B,po_single,Johnson & Burlew 1996,col_16,200 mg (Black male),total,healthy,PO,156.25,200.0,single,,0.0,6.0,109.79,"46_Johnson and Burlew, (1996)",
+46-PO200-B,po_single,Johnson & Burlew 1996,col_16,200 mg (Black male),total,healthy,PO,156.25,200.0,single,,0.0,8.0,92.85,"46_Johnson and Burlew, (1996)",
+46-PO200-B,po_single,Johnson & Burlew 1996,col_16,200 mg (Black male),total,healthy,PO,156.25,200.0,single,,0.0,10.0,63.53,"46_Johnson and Burlew, (1996)",
+46-PO200-B,po_single,Johnson & Burlew 1996,col_16,200 mg (Black male),total,healthy,PO,156.25,200.0,single,,0.0,12.0,42.23,"46_Johnson and Burlew, (1996)",
+46-PO200-W,po_single,Johnson & Burlew 1996,col_17,200 mg (White male),total,healthy,PO,156.25,200.0,single,,0.0,0.5,88.17,"46_Johnson and Burlew, (1996)",
+46-PO200-W,po_single,Johnson & Burlew 1996,col_17,200 mg (White male),total,healthy,PO,156.25,200.0,single,,0.0,1.0,243.98,"46_Johnson and Burlew, (1996)",
+46-PO200-W,po_single,Johnson & Burlew 1996,col_17,200 mg (White male),total,healthy,PO,156.25,200.0,single,,0.0,1.5,253.84,"46_Johnson and Burlew, (1996)",
+46-PO200-W,po_single,Johnson & Burlew 1996,col_17,200 mg (White male),total,healthy,PO,156.25,200.0,single,,0.0,2.0,200.27,"46_Johnson and Burlew, (1996)",
+46-PO200-W,po_single,Johnson & Burlew 1996,col_17,200 mg (White male),total,healthy,PO,156.25,200.0,single,,0.0,3.0,172.28,"46_Johnson and Burlew, (1996)",
+46-PO200-W,po_single,Johnson & Burlew 1996,col_17,200 mg (White male),total,healthy,PO,156.25,200.0,single,,0.0,4.0,140.42,"46_Johnson and Burlew, (1996)",
+46-PO200-W,po_single,Johnson & Burlew 1996,col_17,200 mg (White male),total,healthy,PO,156.25,200.0,single,,0.0,6.0,102.1,"46_Johnson and Burlew, (1996)",
+46-PO200-W,po_single,Johnson & Burlew 1996,col_17,200 mg (White male),total,healthy,PO,156.25,200.0,single,,0.0,8.0,73.95,"46_Johnson and Burlew, (1996)",
+46-PO200-W,po_single,Johnson & Burlew 1996,col_17,200 mg (White male),total,healthy,PO,156.25,200.0,single,,0.0,10.0,52.11,"46_Johnson and Burlew, (1996)",
+46-PO200-W,po_single,Johnson & Burlew 1996,col_17,200 mg (White male),total,healthy,PO,156.25,200.0,single,,0.0,12.0,37.65,"46_Johnson and Burlew, (1996)",
+47-PO20,po_single,Johnsson 1975,col_18,20 mg (male),total,healthy,PO,15.625,20.0,single,,0.0,0.166667,5.278501699,47_Johnsson et al. (1975),
+47-PO20,po_single,Johnsson 1975,col_18,20 mg (male),total,healthy,PO,15.625,20.0,single,,0.0,0.5,11.34147691,47_Johnsson et al. (1975),
+47-PO20,po_single,Johnsson 1975,col_18,20 mg (male),total,healthy,PO,15.625,20.0,single,,0.0,1.0,15.17270468,47_Johnsson et al. (1975),
+47-PO20,po_single,Johnsson 1975,col_18,20 mg (male),total,healthy,PO,15.625,20.0,single,,0.0,1.5,15.88623871,47_Johnsson et al. (1975),
+47-PO20,po_single,Johnsson 1975,col_18,20 mg (male),total,healthy,PO,15.625,20.0,single,,0.0,2.0,11.92985568,47_Johnsson et al. (1975),
+47-PO20,po_single,Johnsson 1975,col_18,20 mg (male),total,healthy,PO,15.625,20.0,single,,0.0,2.5,13.07823983,47_Johnsson et al. (1975),
+47-PO20,po_single,Johnsson 1975,col_18,20 mg (male),total,healthy,PO,15.625,20.0,single,,0.0,3.0,10.3861321,47_Johnsson et al. (1975),
+47-PO20,po_single,Johnsson 1975,col_18,20 mg (male),total,healthy,PO,15.625,20.0,single,,0.0,4.0,8.822268707,47_Johnsson et al. (1975),
+47-PO20,po_single,Johnsson 1975,col_18,20 mg (male),total,healthy,PO,15.625,20.0,single,,0.0,6.0,5.854209433,47_Johnsson et al. (1975),
+47-PO50,po_single,Johnsson 1975,col_19,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,0.166667,7.859712937,47_Johnsson et al. (1975),
+47-PO50,po_single,Johnsson 1975,col_19,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,0.5,35.05816797,47_Johnsson et al. (1975),
+47-PO50,po_single,Johnsson 1975,col_19,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,1.0,42.00582524,47_Johnsson et al. (1975),
+47-PO50,po_single,Johnsson 1975,col_19,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,1.5,49.26777315,47_Johnsson et al. (1975),
+47-PO50,po_single,Johnsson 1975,col_19,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,2.0,47.27503231,47_Johnsson et al. (1975),
+47-PO50,po_single,Johnsson 1975,col_19,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,2.5,48.36607997,47_Johnsson et al. (1975),
+47-PO50,po_single,Johnsson 1975,col_19,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,3.0,41.97846055,47_Johnsson et al. (1975),
+47-PO50,po_single,Johnsson 1975,col_19,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,4.0,37.33843788,47_Johnsson et al. (1975),
+47-PO50,po_single,Johnsson 1975,col_19,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,6.0,25.06373643,47_Johnsson et al. (1975),
+47-PO50,po_single,Johnsson 1975,col_19,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,8.5,13.48905928,47_Johnsson et al. (1975),
+47-PO50,po_single,Johnsson 1975,col_19,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,12.0,5.579542448,47_Johnsson et al. (1975),
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,0.25,4.54,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,0.5,64.48,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,0.75,102.61,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,1.0,128.12,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,1.5,132.84,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,2.0,117.96,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,4.0,76.46,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,6.0,60.61,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,8.0,49.55,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,10.0,37.11,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,12.0,27.79,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+56-PO50,po_single,Stout 2011,col_34,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,24.0,6.03,56_Stout et al. (2011),50 mg 대비 AUC 높음(982 ug*h/L) — 원표 용량 그대로 유지
+57-PO50,po_single,Werner 2003,col_35,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,0.5,28.64,57_Werner et al. (2003),
+57-PO50,po_single,Werner 2003,col_35,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,1.0,47.23,57_Werner et al. (2003),
+57-PO50,po_single,Werner 2003,col_35,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,2.0,40.65,57_Werner et al. (2003),
+57-PO50,po_single,Werner 2003,col_35,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,3.0,31.84,57_Werner et al. (2003),
+57-PO50,po_single,Werner 2003,col_35,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,4.5,21.53,57_Werner et al. (2003),
+57-PO50,po_single,Werner 2003,col_35,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,9.0,7.46,57_Werner et al. (2003),
+57-PO50,po_single,Werner 2003,col_35,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,12.0,4.12,57_Werner et al. (2003),
+57-PO50,po_single,Werner 2003,col_35,50 mg (male),total,healthy,PO,39.0625,50.0,single,,0.0,24.0,0.79,57_Werner et al. (2003),
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,0.05,49.28,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,0.5,64.53,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,1.0,146.44,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,1.5,212.41,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,2.0,221.14,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,3.0,183.52,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,4.0,157.49,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,5.0,115.52,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,6.0,89.49,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,7.0,86.65,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,8.0,103.38,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,10.0,78.86,"37_Chellingsworth et al., (1988)",
+37-PO100-SS,po_ss,Chellingsworth 1988,col_9,100 mg bid x 8d,total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,12.0,98.55,"37_Chellingsworth et al., (1988)",
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,0.008333,51.7,48_Kelly et al. (1985),
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,0.5,85.09,48_Kelly et al. (1985),
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,1.0,153.32,48_Kelly et al. (1985),
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,1.5,206.35,48_Kelly et al. (1985),
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,2.0,202.79,48_Kelly et al. (1985),
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,3.0,169.26,48_Kelly et al. (1985),
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,4.0,131.34,48_Kelly et al. (1985),
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,6.0,88.15,48_Kelly et al. (1985),
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,7.0,74.9,48_Kelly et al. (1985),
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,8.0,68.45,48_Kelly et al. (1985),
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,10.0,43.2,48_Kelly et al. (1985),
+48-PO100-SS,po_ss,Kelly 1985,col_27,"100 mg bid x 7d + day 8 AM (Study 2, placebo)",total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,12.0,31.39,48_Kelly et al. (1985),
+51-PO100-SS-M,po_ss,Luzier 1999,col_30,100 mg q12h x 9 doses (male),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,0.008333,20.93,51_Luzier et al. (1999),
+51-PO100-SS-M,po_ss,Luzier 1999,col_30,100 mg q12h x 9 doses (male),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,0.5,45.82,51_Luzier et al. (1999),
+51-PO100-SS-M,po_ss,Luzier 1999,col_30,100 mg q12h x 9 doses (male),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,1.0,124.3,51_Luzier et al. (1999),
+51-PO100-SS-M,po_ss,Luzier 1999,col_30,100 mg q12h x 9 doses (male),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,1.5,144.97,51_Luzier et al. (1999),
+51-PO100-SS-M,po_ss,Luzier 1999,col_30,100 mg q12h x 9 doses (male),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,2.0,127.71,51_Luzier et al. (1999),
+51-PO100-SS-M,po_ss,Luzier 1999,col_30,100 mg q12h x 9 doses (male),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,3.0,96.8,51_Luzier et al. (1999),
+51-PO100-SS-M,po_ss,Luzier 1999,col_30,100 mg q12h x 9 doses (male),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,4.0,74.08,51_Luzier et al. (1999),
+51-PO100-SS-M,po_ss,Luzier 1999,col_30,100 mg q12h x 9 doses (male),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,6.0,50.09,51_Luzier et al. (1999),
+51-PO100-SS-M,po_ss,Luzier 1999,col_30,100 mg q12h x 9 doses (male),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,8.0,34.4,51_Luzier et al. (1999),
+51-PO100-SS-M,po_ss,Luzier 1999,col_30,100 mg q12h x 9 doses (male),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,12.0,17.27,51_Luzier et al. (1999),
+51-PO100-SS-M,po_ss,Luzier 1999,col_30,100 mg q12h x 9 doses (male),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,24.0,4.36,51_Luzier et al. (1999),
+51-PO100-SS-F,po_ss,Luzier 1999,col_31,100 mg q12h x 9 doses (female),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,0.008333,49.63,51_Luzier et al. (1999),
+51-PO100-SS-F,po_ss,Luzier 1999,col_31,100 mg q12h x 9 doses (female),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,0.5,92.32,51_Luzier et al. (1999),
+51-PO100-SS-F,po_ss,Luzier 1999,col_31,100 mg q12h x 9 doses (female),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,1.0,218.0,51_Luzier et al. (1999),
+51-PO100-SS-F,po_ss,Luzier 1999,col_31,100 mg q12h x 9 doses (female),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,1.5,242.32,51_Luzier et al. (1999),
+51-PO100-SS-F,po_ss,Luzier 1999,col_31,100 mg q12h x 9 doses (female),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,2.0,237.36,51_Luzier et al. (1999),
+51-PO100-SS-F,po_ss,Luzier 1999,col_31,100 mg q12h x 9 doses (female),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,3.0,208.44,51_Luzier et al. (1999),
+51-PO100-SS-F,po_ss,Luzier 1999,col_31,100 mg q12h x 9 doses (female),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,4.0,171.56,51_Luzier et al. (1999),
+51-PO100-SS-F,po_ss,Luzier 1999,col_31,100 mg q12h x 9 doses (female),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,6.0,121.51,51_Luzier et al. (1999),
+51-PO100-SS-F,po_ss,Luzier 1999,col_31,100 mg q12h x 9 doses (female),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,8.0,87.94,51_Luzier et al. (1999),
+51-PO100-SS-F,po_ss,Luzier 1999,col_31,100 mg q12h x 9 doses (female),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,12.0,49.75,51_Luzier et al. (1999),
+51-PO100-SS-F,po_ss,Luzier 1999,col_31,100 mg q12h x 9 doses (female),total,healthy,PO,78.125,100.0,steady_state,12.0,0.0,24.0,12.9,51_Luzier et al. (1999),
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,0.083333,0.0,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,0.566667,51.24423963,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,1.133333,96.58986175,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,2.05,76.31336406,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,3.05,61.19815668,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,4.05,49.40092166,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,5.066667,39.44700461,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,6.066667,29.49308756,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,7.066667,23.96313364,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,8.083333,18.80184332,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,12.016667,7.373271889,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,24.033333,0.368663594,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+26-PO100-cocktail,aux,Turpault 2009,col_5,"100 mg 5-drug cocktail (n=30, White men)",total,healthy,PO,78.125,100.0,single,,0.0,48.0,0.368663594,26_Turpault et al. (2009),5약물 병용 cocktail 투여군 — 단독군(26-PO100)과 분리
+52-PO100-2dose,aux,Parker & Soberman 2011,col_32,100 mg IR q12h x 2 doses,total,healthy,PO,78.125,100.0,two_dose,12.0,0.0,0.5,23.64,52_Parker & Soberman (2011),총 2회 투여로 단회도 완전 정상상태도 아님
+52-PO100-2dose,aux,Parker & Soberman 2011,col_32,100 mg IR q12h x 2 doses,total,healthy,PO,78.125,100.0,two_dose,12.0,0.0,1.0,146.42,52_Parker & Soberman (2011),총 2회 투여로 단회도 완전 정상상태도 아님
+52-PO100-2dose,aux,Parker & Soberman 2011,col_32,100 mg IR q12h x 2 doses,total,healthy,PO,78.125,100.0,two_dose,12.0,0.0,1.5,137.26,52_Parker & Soberman (2011),총 2회 투여로 단회도 완전 정상상태도 아님
+52-PO100-2dose,aux,Parker & Soberman 2011,col_32,100 mg IR q12h x 2 doses,total,healthy,PO,78.125,100.0,two_dose,12.0,0.0,2.0,120.24,52_Parker & Soberman (2011),총 2회 투여로 단회도 완전 정상상태도 아님
+52-PO100-2dose,aux,Parker & Soberman 2011,col_32,100 mg IR q12h x 2 doses,total,healthy,PO,78.125,100.0,two_dose,12.0,0.0,3.0,97.36,52_Parker & Soberman (2011),총 2회 투여로 단회도 완전 정상상태도 아님
+52-PO100-2dose,aux,Parker & Soberman 2011,col_32,100 mg IR q12h x 2 doses,total,healthy,PO,78.125,100.0,two_dose,12.0,0.0,4.0,75.24,52_Parker & Soberman (2011),총 2회 투여로 단회도 완전 정상상태도 아님
+52-PO100-2dose,aux,Parker & Soberman 2011,col_32,100 mg IR q12h x 2 doses,total,healthy,PO,78.125,100.0,two_dose,12.0,0.0,6.0,51.85,52_Parker & Soberman (2011),총 2회 투여로 단회도 완전 정상상태도 아님
+52-PO100-2dose,aux,Parker & Soberman 2011,col_32,100 mg IR q12h x 2 doses,total,healthy,PO,78.125,100.0,two_dose,12.0,0.0,8.0,36.86,52_Parker & Soberman (2011),총 2회 투여로 단회도 완전 정상상태도 아님
+52-PO100-2dose,aux,Parker & Soberman 2011,col_32,100 mg IR q12h x 2 doses,total,healthy,PO,78.125,100.0,two_dose,12.0,0.0,10.0,26.69,52_Parker & Soberman (2011),총 2회 투여로 단회도 완전 정상상태도 아님
+52-PO100-2dose,aux,Parker & Soberman 2011,col_32,100 mg IR q12h x 2 doses,total,healthy,PO,78.125,100.0,two_dose,12.0,0.0,12.0,23.64,52_Parker & Soberman (2011),총 2회 투여로 단회도 완전 정상상태도 아님
+52-PO100-2dose,aux,Parker & Soberman 2011,col_32,100 mg IR q12h x 2 doses,total,healthy,PO,78.125,100.0,two_dose,12.0,0.0,24.0,28.98,52_Parker & Soberman (2011),총 2회 투여로 단회도 완전 정상상태도 아님
