@@ -210,6 +210,31 @@ SMILES ───┤                              └─► LightGBM     ─► y
 
 ---
 
+## 6단계: 특수군 외삽(간경변·비만) · Gut Transit Compartment · 8종 다계열 PBPK 일반화 검증
+
+PBPK 고유의 생리 외삽 능력과 구조적 한계(`Tmax`, 약물 계열 일반화)를 세 가지 실험으로 검증했다([docs/08_special_pop_transit_multidrug.md](docs/08_special_pop_transit_multidrug.md)).
+
+### 1. 특수군(간경변·비만) PBPK 외삽 (`scripts/run_special_populations.py`)
+* 약물 고유 파라미터는 고정하고 문헌 병태생리 상수(`phys_cirrhosis` Child-Pugh A/B/C, `phys_obese` 115 kg)만 변경해 Propranolol 임상 대조 연구(Taegtmeyer 2014 간경변 PO 40 mg·IV 1 mg, Bowman 1986 비만 IV 10 mg)와 비교했다([results/special_populations.csv](results/special_populations.csv)).
+* 건강 `E_h`가 과소평가된 `RF-cal`(`0.274`)은 간경변의 PO 노출 급증(관측 `4.79x`)을 `2.70x`로 놓쳤으나, 6주차 진단으로 고추출 기전(`E_h=0.634`)을 복원한 기준선은 추가 피팅 없이 간경변 **PO `Cmax` `2.27x`(관측 `2.17x`), IV `AUCinf` `1.80x`(관측 `2.02x`), PO `AUCinf` `3.36–6.04x`(CP-B~C, 관측 `4.79x`)** 및 비만군의 **불변 `CL`(`1.00x`, 관측 `0.96x`)·연장된 `t1/2`**를 재현했다.
+
+![Propranolol 특수군(간경변·비만) PBPK 외삽](results/special_populations.png)
+
+### 2. Gut Transit Compartment 흡수 모델 (`scripts/run_transit_absorption.py`)
+* Savic et al. (2007) N-구획 직렬 transit chain을 `pbpk/model.py`에 추가해 질량 보존(`AUC_inf` 오차 `0.000%`)을 검증했다([results/transit_absorption.csv](results/transit_absorption.csv)).
+* `Cmax`·`AUC` 성능을 유지한 채 **Propranolol `Tmax`를 `0.78 h → 2.02 h`(관측 `2.0 h`, `N=5, MTT=1.0 h`, MAE `1.22→0.35 h`)**, **Metoprolol `Tmax`를 `0.56 h → 1.71 h`(`N=3, MTT=0.75 h`, MAE `0.83→0.58 h`)**로 개선했다.
+
+![Gut Transit Compartment 흡수 모델 비교](results/transit_absorption.png)
+
+### 3. 비-베타차단제 포함 8종 다계열 PBPK 일반화 (`scripts/run_multidrug_pbpk.py`)
+* 8종 약물(5개 계열 + 신장 배설 대조군 `Atenolol`)을 leave-8-out 5-seed로 예측해 로컬 TDC `VDss_Lombardo`·`Half_Life_Obach` 및 Obach(2008) 문헌 `CL`·`F`와 비교했다([results/multidrug_pbpk_validation.csv](results/multidrug_pbpk_validation.csv)).
+* **다계열에서의 역전**: 베타차단제 2종만 볼 때 불리했던 **`GIN+desc`가 간 소실 7종 전체에서는 `RF`를 압도**했다(`CL` GMFE **`2.68` vs `5.39`**, ≤3배 **`71.4%` vs `28.6%`**; `t1/2` GMFE `2.35` vs `2.75`; `F` GMFE `1.66` vs `2.06`). `Caffeine`에서는 `GIN+desc` a priori만으로 `CL 1.20x`, `Vss 1.09x`, `t1/2 1.09x`를 달성했다.
+* **구조적 경계 조건**: 산성 약물 `Warfarin`은 중성 지질 `kp_from_logp()`의 이온화 미반영으로 `Vss`가 50배 과대예측되었고, 신장 배설 약물 `Atenolol`은 간 전용 mPBPK의 적용 한계를 명확히 드러냈다.
+
+![8종 다계열 약물 PBPK 일반화 검증](results/multidrug_pbpk.png)
+
+---
+
 ## 한계 및 향후 과제
 
 * **외부 검증 범위 (2개 베타차단제)**: Propranolol에서 보정한 `Caco-2 → Peff` 절편(`-1.55`)을 Metoprolol(15편 PO + 7곡선 IV)에 외부 적용해 AUC 93.3% 2배 이내를 확인했으나, 비-베타차단제·저추출 약물 등 다양한 화학 계열에 대한 일반화는 추가 검증이 필요하다.
@@ -248,6 +273,9 @@ python scripts/plot_stack.py       # 스태킹 ablation 및 2×2 interaction 그
 python scripts/run_stack_demo.py   # 예시 약물 8종 추론 점검
 python scripts/run_pbpk_models.py  # RF / GIN+desc / best_week2 -> Propranolol & Metoprolol PBPK 비교
 python scripts/run_clearance_diagnosis.py  # Clearance 테스트셋 보정 감사 및 단계별 요인 분해
+python scripts/run_special_populations.py  # 간경변·비만 특수군 PBPK 외삽 검증
+python scripts/run_transit_absorption.py   # Gut transit compartment 흡수 모델 검증
+python scripts/run_multidrug_pbpk.py       # 8종 다계열 약물 PBPK 일반화 검증
 ```
 
 > 1단 OOF feature는 `results/meta_cache/`에 캐시되며, 캐시 키에는 입력 SMILES와 타깃 해시가 포함된다.
@@ -269,16 +297,17 @@ src/
   stack_predict.py   Inference for arbitrary SMILES via 2-stage stacking
   utils.py           Seed fixing, deterministic execution, result saving
 pbpk/
-  model.py                4-compartment mPBPK ODE, ADMET parameter conversion & Hallifax fu_inc
+  model.py                4-compartment mPBPK ODE, Savic transit chain, Hallifax fu_inc & cirrhosis/obesity presets
   predict_admet.py        Target ADMET prediction (RF / GIN+desc / best_week2, excluding leaked molecules)
   observed.py             Published Propranolol human PK Excel parsing (explicit curve manifest)
   observed_metoprolol.py  Metoprolol human PK tidy dataset loader & explicit curve manifest (35 curves)
 scripts/                  check_env, smoke_test, run_baseline, run_models, train_ddp,
                           run_pbpk, run_pbpk_models, run_clearance_diagnosis,
+                          run_special_populations, run_transit_absorption, run_multidrug_pbpk,
                           run_chirality, run_sensitivity, run_sanity,
                           run_stack, run_stack_demo, plot_stack
 notebooks/                01_rdkit_intro.ipynb
-docs/                     Setup guides & weekly experiment notes (00~07)
+docs/                     Setup guides & weekly experiment notes (00~08)
 data/ results/       Observed PK data, benchmark tables, meta_cache & simulation/ablation plots
 ```
 

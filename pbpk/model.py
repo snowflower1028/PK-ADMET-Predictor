@@ -61,12 +61,82 @@ class Physiology:
     v_peripheral_L: float = 60.0
     q_peripheral_L_h: float = 60.0      # 말초 조직 관류
 
-    # 장
+    # 장 및 특수군 병태생리 확장 (기본값은 건강 성인 — 기존 3~6주차와 완전 동일)
     gut_radius_cm: float = 1.75         # 소장 반지름 (표면적/용적 = 2/R)
     blood_plasma_ratio: float = 1.0     # 혈액/혈장 농도비
+    portal_shunt: float = 0.0           # 문맥-체순환 단락 분율 (간경변 시 >0, 건강 0)
+    f_lipid_tissue: float = 0.06        # 조직 중성지질 분율 (비만 시 증가, 건강 0.06)
 
 
 PHYS = Physiology()
+
+
+def phys_cirrhosis(child_pugh: str = "B") -> tuple[Physiology, float]:
+    """간경변(Child-Pugh A/B/C) 생리 상수 프리셋과 비결합분율 배수(fu_scale).
+
+    출처: Johnson et al. (2010) Clin Pharmacokinet 49:189 (Simcyp 간경변 생리 표),
+          Edginton & Willmann (2008) Clin Pharmacokinet 47:743.
+    약물 고유 성질(ADMET 예측값)은 건드리지 않고, 간 용적·유효 간혈류·기능성
+    미세소체/CYP 함량·문맥-체순환 단락(portal_shunt)·혈장단백 감소에 따른 fu 증가
+    및 복수/체액 저류(말초 용적)만 문헌값으로 바꾼다.
+    """
+    cp = child_pugh.upper()
+    presets = {
+        # (liver_wt_ratio, qh_ratio, mppgl_cyp_ratio, portal_shunt, v_peri_ratio, fu_scale)
+        "A": (0.89, 0.85, 0.72, 0.15, 1.05, 1.15),
+        "B": (0.71, 0.72, 0.43, 0.35, 1.15, 1.30),
+        "C": (0.61, 0.52, 0.25, 0.50, 1.30, 1.50),
+    }
+    if cp not in presets:
+        raise ValueError(f"지원하지 않는 Child-Pugh 등급: {child_pugh}")
+    lw_r, qh_r, mpp_r, shunt, vp_r, fu_scale = presets[cp]
+    phys = Physiology(
+        bw_kg=PHYS.bw_kg,
+        liver_weight_g=PHYS.liver_weight_g * lw_r,
+        q_hepatic_L_h=PHYS.q_hepatic_L_h * qh_r,
+        v_liver_L=PHYS.v_liver_L * lw_r,
+        mppgl_mg_g=PHYS.mppgl_mg_g * mpp_r,
+        v_central_L=PHYS.v_central_L * 1.05,
+        v_peripheral_L=PHYS.v_peripheral_L * vp_r,
+        q_peripheral_L_h=PHYS.q_peripheral_L_h,
+        gut_radius_cm=PHYS.gut_radius_cm,
+        blood_plasma_ratio=PHYS.blood_plasma_ratio,
+        portal_shunt=shunt,
+        f_lipid_tissue=PHYS.f_lipid_tissue,
+    )
+    return phys, fu_scale
+
+
+def phys_obese(bw_kg: float = 115.0) -> Physiology:
+    """비만 성인 생리 상수 프리셋 (기본 115 kg vs 건강 기준 70 kg).
+
+    출처: Bowman et al. (1986) Br J Clin Pharmacol 21:529 (비만군 평균 체중 ~110-120 kg,
+          Vss 339 L vs 대조 198 L, CL 변화 없음), Ghobadi et al. (2011) Clin Pharmacokinet 50:809.
+    초과 체중의 대부분(~75%)이 지방 조직이므로 말초 용적(v_peripheral_L)과 조직 평균
+    중성지질 분율(f_lipid_tissue)을 키우고, 간 기능성 혈류·효소량은 유지한다.
+    """
+    excess_kg = max(0.0, float(bw_kg) - PHYS.bw_kg)
+    # 말초 분포 가능 조직 용적 증가 (초과 체중의 약 0.9 L/kg 반영)
+    v_peri = PHYS.v_peripheral_L + 0.90 * excess_kg
+    # 조직 전체 중성지질 분율 증가: 기존 60 L (지질 6%) + 증가 지방조직 (지질 ~18% 유효)
+    f_lipid = (PHYS.v_peripheral_L * PHYS.f_lipid_tissue + 0.90 * excess_kg * 0.16) / v_peri
+    # 혈액 용적 및 말초 관류는 체중 증가에 비해 완만하게 증가 (혈액 +0.03 L/kg)
+    v_cent = PHYS.v_central_L + 0.03 * excess_kg
+    q_peri = PHYS.q_peripheral_L_h * (1.0 + 0.006 * excess_kg)
+    return Physiology(
+        bw_kg=float(bw_kg),
+        liver_weight_g=PHYS.liver_weight_g,
+        q_hepatic_L_h=PHYS.q_hepatic_L_h,
+        v_liver_L=PHYS.v_liver_L,
+        mppgl_mg_g=PHYS.mppgl_mg_g,
+        v_central_L=v_cent,
+        v_peripheral_L=v_peri,
+        q_peripheral_L_h=q_peri,
+        gut_radius_cm=PHYS.gut_radius_cm,
+        blood_plasma_ratio=PHYS.blood_plasma_ratio,
+        portal_shunt=0.0,
+        f_lipid_tissue=float(f_lipid),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -192,7 +262,11 @@ _F_NEUTRAL_LIPID_PLASMA = 0.004
 _F_WATER_PLASMA = 0.945
 
 
-def kp_from_logp(logp: float, fu_plasma: float) -> float:
+def kp_from_logp(
+    logp: float,
+    fu_plasma: float,
+    f_lipid_tissue: float = _F_NEUTRAL_LIPID_TISSUE,
+) -> float:
     """지질친화성과 혈장 비결합분율에서 조직 분배계수 Kp를 계산한다.
 
     조직 조성법의 단순형이다. 조직과 혈장을 각각 '중성지질 + 물'로 보고,
@@ -209,7 +283,7 @@ def kp_from_logp(logp: float, fu_plasma: float) -> float:
     계산한 값(descriptor `MolLogP`)을 쓴다. TDC 모델의 예측이 아니다.
     """
     p_ow = 10.0 ** float(logp)
-    tissue = p_ow * _F_NEUTRAL_LIPID_TISSUE + _F_WATER_TISSUE
+    tissue = p_ow * float(f_lipid_tissue) + _F_WATER_TISSUE
     plasma = p_ow * _F_NEUTRAL_LIPID_PLASMA + _F_WATER_PLASMA
     fu_p = float(np.clip(fu_plasma, 1e-4, 1.0))
     # 조직에서는 결합 단백질이 혈장의 절반 수준이라고 본다
@@ -250,8 +324,15 @@ class DrugParams:
         return float(fu_clint / (phys.q_hepatic_L_h + fu_clint))
 
     def bioavailability(self, phys: Physiology = PHYS) -> float:
-        """경구 생체이용률 F = Fa × Fg × (1 - E_h)."""
-        return float(self.fa * self.f_gut * (1.0 - self.hepatic_extraction(phys)))
+        """경구 생체이용률 F = Fa × Fg × [1 - (1 - f_shunt) × E_h].
+
+        건강 성인(portal_shunt = 0)에서는 표준식 F = Fa × Fg × (1 - E_h)와 같다.
+        간경변에서 portal_shunt > 0이면 그 분율만큼 간 초회통과를 우회해 중앙 혈액으로
+        직접 유입된다.
+        """
+        e_h = self.hepatic_extraction(phys)
+        f_h = 1.0 - (1.0 - phys.portal_shunt) * e_h
+        return float(self.fa * self.f_gut * f_h)
 
     def clearance_L_h(self, phys: Physiology = PHYS) -> float:
         """전신 혈액 청소율 (간 소실만 고려)."""
@@ -287,12 +368,14 @@ def params_from_admet(
     )
     ka = ka_from_peff(peff, phys)
     fa = fa_from_ka(ka)
-    kp = kp_from_logp(logp, fu)
+    kp_liver = kp_from_logp(logp, fu, f_lipid_tissue=_F_NEUTRAL_LIPID_TISSUE)
+    kp_peri = kp_from_logp(logp, fu, f_lipid_tissue=phys.f_lipid_tissue)
     return DrugParams(
         fu=fu, clint_L_h=clint, ka_h=ka, fa=fa,
-        kp_liver=kp, kp_peripheral=kp,
+        kp_liver=kp_liver, kp_peripheral=kp_peri,
         source={
-            "kp": f"MolLogP {logp:.2f}, fu {fu:.4f} -> Kp={kp:.2f} (RDKit 계산 logP)",
+            "kp": (f"MolLogP {logp:.2f}, fu {fu:.4f} -> "
+                   f"Kp_l={kp_liver:.2f}, Kp_p={kp_peri:.2f} (RDKit 계산 logP)"),
             "fu": f"PPBR_AZ {ppbr_percent:.2f}% -> fu={fu:.4f}",
             "clint_L_h": (f"Clearance_Microsome_AZ {clearance_microsome:.2f} uL/min/mg"
                           f" / fu_inc {fu_inc:.3f}"
@@ -316,8 +399,10 @@ def _rhs(t, y, p: DrugParams, phys: Physiology):
     """상태변수: [장 내용물 양(mg), 간 농도, 중앙 농도, 말초 농도] (mg/L)"""
     a_gut, c_liver, c_central, c_peri = y
 
-    # 장 -> 간 (문맥순환). 흡수분율만큼만 들어간다.
+    # 장 -> 간 (문맥순환). 간경변(portal_shunt > 0)이면 단락 분율은 중앙 혈액으로 우회한다.
     absorption = p.ka_h * a_gut * p.fa * p.f_gut
+    abs_to_liver = (1.0 - phys.portal_shunt) * absorption
+    abs_to_central = phys.portal_shunt * absorption
 
     # 간을 떠나는 혈액의 농도
     c_liver_out = c_liver / p.kp_liver
@@ -331,13 +416,14 @@ def _rhs(t, y, p: DrugParams, phys: Physiology):
     d_liver = (
         phys.q_hepatic_L_h * c_central
         - phys.q_hepatic_L_h * c_liver_out
-        + absorption
+        + abs_to_liver
         - elimination
     ) / phys.v_liver_L
     d_central = (
         phys.q_hepatic_L_h * c_liver_out
         + phys.q_peripheral_L_h * c_peri_out
         - (phys.q_hepatic_L_h + phys.q_peripheral_L_h) * c_central
+        + abs_to_central
     ) / phys.v_central_L
     d_peri = (
         phys.q_peripheral_L_h * c_central
@@ -345,6 +431,54 @@ def _rhs(t, y, p: DrugParams, phys: Physiology):
     ) / phys.v_peripheral_L
 
     return [d_gut, d_liver, d_central, d_peri]
+
+
+def _rhs_transit(t, y, p: DrugParams, phys: Physiology, n_transit: int, k_tr: float):
+    """Savic et al. (2007) N-구획 gut transit chain + 4-구획 mPBPK.
+
+    상태변수: [T_1, ..., T_N, a_gut, c_liver, c_central, c_peri]
+    위 배출·붕해·상부 소장 이동을 N개 직렬 transit 구획(평균 통과시간 MTT = (N+1)/k_tr)으로
+    표현한 뒤 흡수 부위(a_gut)로 넘긴다. 흡수 총량(Dose × Fa)은 n_transit=0과 정확히 같다
+    (질량 보존 -> AUC(0-inf) 불변, Tmax와 피크 형태만 현실적으로 바뀐다).
+    """
+    transits = y[:n_transit]
+    a_gut, c_liver, c_central, c_peri = y[n_transit:]
+
+    d_transits = [0.0] * n_transit
+    d_transits[0] = -k_tr * transits[0]
+    for i in range(1, n_transit):
+        d_transits[i] = k_tr * transits[i - 1] - k_tr * transits[i]
+
+    # 마지막 transit 구획에서 흡수 구획(a_gut)으로 유입
+    inflow_gut = k_tr * transits[-1]
+    absorption = p.ka_h * a_gut * p.fa * p.f_gut
+    abs_to_liver = (1.0 - phys.portal_shunt) * absorption
+    abs_to_central = phys.portal_shunt * absorption
+
+    c_liver_out = c_liver / p.kp_liver
+    c_peri_out = c_peri / p.kp_peripheral
+    fu_blood = p.fu / phys.blood_plasma_ratio
+    elimination = p.clint_L_h * fu_blood * c_liver_out
+
+    d_gut = inflow_gut - p.ka_h * a_gut
+    d_liver = (
+        phys.q_hepatic_L_h * c_central
+        - phys.q_hepatic_L_h * c_liver_out
+        + abs_to_liver
+        - elimination
+    ) / phys.v_liver_L
+    d_central = (
+        phys.q_hepatic_L_h * c_liver_out
+        + phys.q_peripheral_L_h * c_peri_out
+        - (phys.q_hepatic_L_h + phys.q_peripheral_L_h) * c_central
+        + abs_to_central
+    ) / phys.v_central_L
+    d_peri = (
+        phys.q_peripheral_L_h * c_central
+        - phys.q_peripheral_L_h * c_peri_out
+    ) / phys.v_peripheral_L
+
+    return d_transits + [d_gut, d_liver, d_central, d_peri]
 
 
 def simulate(
@@ -355,18 +489,22 @@ def simulate(
     n_points: int = 600,
     phys: Physiology = PHYS,
     infusion_h: float = 0.0,
+    n_transit: int = 0,
+    mtt_h: float = 1.0,
 ) -> dict:
     """혈중(중앙 구획) 농도-시간 곡선을 계산한다.
 
     돌려주는 농도 단위는 ug/L(= ng/mL)로, 관측 데이터와 같다.
+    n_transit=0(기본값)이면 기존 1차 흡수 4구획 ODE와 비트 단위로 동일하다.
+    n_transit>0(PO 전용)이면 N개 직렬 transit 구획(평균 통과시간 mtt_h)을 거친다.
     """
     route = route.upper()
     t_eval = np.linspace(0.0, t_end_h, n_points)
 
-    def solve(rhs, t0, t1, y0, at):
+    def solve(rhs, t0, t1, y0, at, extra_args=()):
         sol = solve_ivp(
             rhs, (t0, t1), y0, t_eval=at,
-            args=(params, phys),
+            args=(params, phys) + extra_args,
             # 흡수는 빠르고 소실은 느려서 시간 척도가 섞인다(stiff).
             method="LSODA", rtol=1e-8, atol=1e-10,
         )
@@ -374,15 +512,18 @@ def simulate(
             raise RuntimeError(f"ODE 적분 실패: {sol.message}")
         return sol
 
-    if route == "PO":
+    if route == "PO" and n_transit > 0:
+        if mtt_h <= 0:
+            raise ValueError(f"mtt_h는 양수여야 한다: {mtt_h}")
+        # Savic et al. (2007): k_tr = (N + 1) / MTT
+        k_tr = (n_transit + 1.0) / float(mtt_h)
+        y0 = [float(dose_mg)] + [0.0] * (n_transit - 1) + [0.0, 0.0, 0.0, 0.0]
+        y = solve(_rhs_transit, 0.0, t_end_h, y0, t_eval, (n_transit, k_tr)).y
+        c_central_idx = n_transit + 2
+    elif route == "PO":
         y = solve(_rhs, 0.0, t_end_h, [dose_mg, 0.0, 0.0, 0.0], t_eval).y
+        c_central_idx = 2
     elif route == "IV" and infusion_h > 0:
-        # 정속 주입. 주입이 끝나는 순간 입력이 끊기므로 그 시점에서 구간을
-        # 나눠 푼다. 한 번에 풀면 적분기가 불연속을 넘다가 오차를 낸다.
-        #
-        # 순간 주입으로 대신하면 안 되는 이유: 중앙 구획이 5 L라 10 mg를
-        # 한 번에 넣으면 시작 농도가 2000 ug/L가 되고, 이 뾰족한 구간이
-        # 관측에는 없는 면적을 AUC에 더한다.
         rate = dose_mg / infusion_h
 
         def rhs_infusion(t, state, p, ph):
@@ -400,15 +541,17 @@ def simulate(
         if not during.all():
             rest = solve(_rhs, t_stop, t_end_h, first.y[:, -1], t_eval[~during])
             y = np.hstack([y, rest.y])
+        c_central_idx = 2
     elif route == "IV":
         # 순간 주입. 중앙 구획에 바로 넣는다.
         y = solve(_rhs, 0.0, t_end_h,
                   [0.0, 0.0, dose_mg / phys.v_central_L, 0.0], t_eval).y
+        c_central_idx = 2
     else:
         raise ValueError(f"알 수 없는 투여 경로: {route}")
 
     # mg/L -> ug/L
-    conc_ug_L = y[2] * 1000.0
+    conc_ug_L = y[c_central_idx] * 1000.0
     return {
         "time_h": t_eval,
         "conc_ug_L": conc_ug_L,
@@ -430,21 +573,13 @@ def simulate_steady_state(
     t_end_h: float | None = None,
     n_points: int = 600,
     phys: Physiology = PHYS,
+    n_transit: int = 0,
+    mtt_h: float = 1.0,
 ) -> dict:
     """경구 반복투여 정상상태에서 **마지막 투여 뒤**의 곡선.
 
     중첩 원리로 계산한다. 이 모델은 선형이라(포화되는 과정이 없다) 단회
     곡선을 투여 간격만큼 밀어 더한 것이 반복투여 곡선과 정확히 같다.
-
-        C_ss(t) = sum_k C_single(t + k·tau),   k = 0, 1, 2, …
-
-    t가 tau를 넘어가면 다음 투여 없이 계속 떨어지는 구간이 된다. 정상상태
-    연구는 마지막 투여 뒤 12~24시간을 관측하는 경우가 있어서 그 구간이
-    필요하다. t_end_h를 주지 않으면 한 투여 간격만 계산한다.
-
-    **한계**: 실제 프로프라놀롤은 반복투여에서 초회통과가 줄어 선형
-    예측보다 더 쌓인다(문헌의 축적비 1.4~1.7). 이 함수는 그 비선형을
-    담지 못한다. 관측이 예측보다 높게 나오면 이쪽을 먼저 의심한다.
     """
     t_end = float(tau_h if t_end_h is None else t_end_h)
     step = 0.01  # 단회 곡선의 격자 간격(h). 봉우리를 보간으로 뭉개지 않을 만큼.
@@ -452,7 +587,8 @@ def simulate_steady_state(
     while True:
         total = t_end + horizon
         single = simulate(params, dose_mg, "PO", t_end_h=total,
-                          n_points=int(round(total / step)) + 1, phys=phys)
+                          n_points=int(round(total / step)) + 1, phys=phys,
+                          n_transit=n_transit, mtt_h=mtt_h)
         # 꼬리가 충분히 죽었는지 본다. 남아 있으면 더 길게 다시 푼다.
         if single["conc_ug_L"][-1] <= 1e-6 * single["cmax_ug_L"]:
             break

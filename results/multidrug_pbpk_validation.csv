@@ -1,0 +1,17 @@
+drug,drug_class,elim_route,admet_model,logp_rdkit,caco2_pred,ppbr_pred,clint_hlm_pred,fu_pred,CL_obs_L_h,CL_sim_L_h,CL_fold,Vss_obs_L,Vss_sim_L,Vss_fold,thalf_obs_h,thalf_sim_h,thalf_fold,F_obs,F_sim_apriori,F_sim_prop_cal,F_fold_prop_cal,ref_source
+Propranolol,High-CL basic (BB),hepatic,rf,2.58,-4.567,78.96,33.74,0.2104,61.0,24.94,0.409,217.0,361.2,1.664,3.4,13.81,4.063,0.26,0.178,0.337,1.295,Observed IV median (5 studies)
+Propranolol,High-CL basic (BB),hepatic,gin+desc,2.58,-4.688,63.94,13.85,0.3606,61.0,19.11,0.313,217.0,405.4,1.868,3.4,18.93,5.567,0.26,0.167,0.324,1.246,Observed IV median (5 studies)
+Metoprolol,High-CL basic (BB),hepatic,rf,1.61,-4.653,37.13,16.11,0.6287,62.6,31.82,0.508,217.0,149.4,0.688,3.6,4.77,1.325,0.45,0.143,0.276,0.613,Observed IV median (7 curves)
+Metoprolol,High-CL basic (BB),hepatic,gin+desc,1.61,-4.655,23.11,8.07,0.7689,62.6,22.58,0.361,217.0,161.8,0.746,3.6,6.6,1.834,0.45,0.166,0.319,0.709,Observed IV median (7 curves)
+Verapamil,High-CL basic (CCB),hepatic,rf,5.09,-4.812,92.38,57.87,0.0762,63.0,17.32,0.275,259.0,502.9,1.942,2.8,25.39,9.068,0.22,0.147,0.291,1.322,Obach 2008 DMD 36:1385
+Verapamil,High-CL basic (CCB),hepatic,gin+desc,5.09,-4.565,82.21,152.48,0.1779,63.0,53.49,0.849,259.0,550.0,2.124,2.8,13.02,4.65,0.22,0.1,0.189,0.86,Obach 2008 DMD 36:1385
+Caffeine,Low-CL xanthine,hepatic,rf,-1.03,-4.609,74.68,35.36,0.2532,5.6,29.34,5.239,44.1,34.7,0.787,4.9,10.19,2.08,0.99,0.158,0.301,0.304,Blanchard 1983 / Obach 2008
+Caffeine,Low-CL xanthine,hepatic,gin+desc,-1.03,-4.477,19.39,1.85,0.8061,5.6,6.7,1.196,44.1,47.8,1.085,4.9,5.35,1.093,0.99,0.254,0.47,0.475,Blanchard 1983 / Obach 2008
+Theophylline,Low-CL xanthine,hepatic,rf,-1.04,-4.76,73.99,13.52,0.2601,2.8,14.36,5.13,35.7,34.9,0.977,7.2,2.42,0.337,0.96,0.164,0.32,0.334,Ogilvie 1978 / Obach 2008
+Theophylline,Low-CL xanthine,hepatic,gin+desc,-1.04,-4.677,36.48,2.07,0.6352,2.8,5.96,2.13,35.7,43.8,1.226,7.2,5.45,0.757,0.96,0.201,0.388,0.405,Ogilvie 1978 / Obach 2008
+Diazepam,Low-CL lipophilic,hepatic,rf,3.15,-4.468,85.52,33.59,0.1448,1.6,18.72,11.702,70.0,464.0,6.628,42.0,22.03,0.524,0.98,0.219,0.406,0.414,Kaplan 1973 / Obach 2008
+Diazepam,Low-CL lipophilic,hepatic,gin+desc,3.15,-4.145,94.32,15.78,0.0568,1.6,4.16,2.598,70.0,428.7,6.124,42.0,75.89,1.807,0.98,0.379,0.643,0.657,Kaplan 1973 / Obach 2008
+Warfarin,Ultra-low-CL acidic,hepatic,rf,3.61,-4.591,94.25,22.9,0.0575,0.25,5.97,23.885,9.1,469.6,51.605,29.0,59.35,2.047,0.99,0.223,0.424,0.428,Obach 2008 DMD 36:1385
+Warfarin,Ultra-low-CL acidic,hepatic,gin+desc,3.61,-4.546,97.97,38.08,0.0203,0.25,3.61,14.42,9.1,453.3,49.811,29.0,91.81,3.166,0.99,0.242,0.456,0.461,Obach 2008 DMD 36:1385
+Atenolol,Renal control (BB),renal,rf,0.45,-5.445,36.52,9.81,0.6348,9.5,22.65,2.385,66.5,52.0,0.782,6.1,5.7,0.935,0.5,0.06,0.127,0.254,Obach 2008 (~85% renal)
+Atenolol,Renal control (BB),renal,gin+desc,0.45,-5.091,27.83,6.28,0.7217,9.5,17.69,1.862,66.5,54.5,0.82,6.1,2.64,0.433,0.5,0.103,0.211,0.421,Obach 2008 (~85% renal)
